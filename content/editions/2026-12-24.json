@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-24",
+  "title": "IA e tecnologia | Pesos do Hy4.1 Flash, contexto para robôs e versões compactas do SenseNova",
+  "window_start": "2026-12-23T18:00:00-03:00",
+  "window_end": "2026-12-24T18:00:00-03:00",
+  "reading_minutes": 3,
+  "note": "Três publicações tiveram data e horário confirmados na janela de 24 horas.",
+  "items": [
+    {
+      "title": "Tencent libera os pesos BF16 e INT4 do Hy4.1 Flash",
+      "category": "Modelo aberto, agentes e inferência",
+      "group": "Modelos",
+      "event_date": "2026-12-24",
+      "summary": "A Tencent publicou duas versões do Hy4.1 Flash, modelo que aceita texto e imagem e comporta até 1.048.576 tokens de contexto. A arquitetura de mistura de especialistas ativa cerca de 12 bilhões dos 220 bilhões de parâmetros por token. Entre as aplicações estão programação e controle de aplicativos.",
+      "significance": "A equipe publicou instruções de ajuste fino e implantação com vLLM e SGLang. A versão INT4 representa os pesos com menos bits que a BF16, o que reduz o espaço necessário para armazená-los.",
+      "caveat": "Os pesos seguem a licença própria Tencent Hy. A Tencent relata 74,9% de sucesso nas tarefas do OSWorld 2.1 e reconhece dificuldades em coordenar vários aplicativos e executar fluxos profissionais especializados.",
+      "sources": [
+        {
+          "label": "Tencent | Pesos, arquitetura e avaliação",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "label": "Tencent Hunyuan | Código e implantação",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+        }
+      ]
+    },
+    {
+      "title": "O que um planejador deve dizer ao robô antes da próxima ação?",
+      "category": "Robótica e modelos visão-linguagem-ação",
+      "group": "Pesquisa e ciência",
+      "event_date": "2026-12-24",
+      "summary": "Em artigo explicativo publicado em 24 de dezembro, Shuai Liu e colegas descrevem testes com 453 políticas de ação de seis famílias de modelos em simulação. No teste RoboMME, fornecer um registro de observações anteriores elevou a taxa de sucesso do modelo π0.5 em 29,4 pontos percentuais, segundo os autores.",
+      "significance": "O histórico pode recuperar pistas que já saíram do campo de visão da câmera. Nos testes, os modelos aproveitaram melhor essas pistas quando também as receberam durante o treinamento. Reescrever as instruções com mais detalhes não trouxe ganhos consistentes.",
+      "caveat": "O estudo original foi submetido ao arXiv em 14 de dezembro. Em 32 demonstrações de teste do RoboMME, quando o planejador de 9 bilhões de parâmetros errou o próximo passo, voltou a errar na chamada seguinte em 95% dos casos. O resultado não estabelece a taxa de erro de robôs físicos.",
+      "sources": [
+        {
+          "label": "Shuai Liu e colegas | Análise dos experimentos",
+          "url": "https://huggingface.co/blog/Choiszt/context-for-vla"
+        },
+        {
+          "label": "arXiv | Estudo original",
+          "url": "https://arxiv.org/abs/2612.23105"
+        }
+      ]
+    },
+    {
+      "title": "SenseNova anuncia versões GGUF Q8 e Q4 do Decision-4B",
+      "category": "Modelo multimodal e execução local",
+      "group": "Modelos",
+      "event_date": "2026-12-24",
+      "summary": "A SenseNova anunciou duas versões quantizadas do modelo multimodal lançado em 23 de dezembro. O arquivo Q8 ocupa 4,502 GB e o Q4, 2,763 GB. Em uma única passagem, o modelo pode atribuir probabilidades a até 255 opções, delimitar um objeto na imagem ou indicar o início e o fim de um evento em vídeo.",
+      "significance": "As saídas estruturadas permitem encaminhar solicitações a ferramentas ou localizar trechos de vídeo sem gerar e interpretar uma resposta em texto livre.",
+      "caveat": "Na execução GGUF pela linha de comando documentada, é preciso fornecer também o arquivo do projetor visual de 0,672 GB, inclusive para entradas apenas de texto. A equipe não discrimina os resultados do Decision Index por quantização, o que impede comparar a precisão de Q4 e Q8 com base nessa tabela.",
+      "sources": [
+        {
+          "label": "SenseNova | Anúncio, arquivos e instruções de execução",
+          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+        }
+      ]
+    }
+  ]
+}
