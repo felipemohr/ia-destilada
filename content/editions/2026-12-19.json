@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-19",
+  "title": "IA e tecnologia | Grafo de código para reduzir a busca dos agentes",
+  "window_start": "2026-12-19T00:00:00-03:00",
+  "window_end": "2026-12-20T00:00:00-03:00",
+  "reading_minutes": 1,
+  "items": [
+    {
+      "title": "Google lança SpannerCG para dar mapas de código a agentes",
+      "category": "Agentes de programação",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-19",
+      "summary": "O Google Cloud abriu o Spanner Code Graph, indexador que transforma repositórios em um grafo de símbolos e relações e o oferece a agentes por MCP. O índice pode ficar em Cloud Spanner para equipes ou em SpannerOmni Developer local por 90 dias; há integrações para Claude Code, Antigravity e Codex.",
+      "significance": "Em testes A/B internos, o Google relata até 50% menos tokens e até 65% menos chamadas de ferramentas em relação à busca convencional por arquivos. O ganho vem de consultas determinísticas sobre chamadas, referências e impacto, evitando leituras repetidas de arquivos inteiros.",
+      "caveat": "São máximos de testes internos, sem distribuição, repositórios ou número de execuções publicados no anúncio. O resultado varia com código, linguagem, modelo e configuração; equipes também precisam manter o índice sincronizado com o repositório.",
+      "sources": [
+        {
+          "label": "Google Cloud | Reduce your AI spend with Spanner Graph",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-23",
+  "title": "IA e tecnologia | Agentes em contas bancárias e na retrospectiva da Time",
+  "window_start": "2026-12-23T00:00:00-03:00",
+  "window_end": "2026-12-24T00:00:00-03:00",
+  "reading_minutes": 2,
+  "items": [
+    {
+      "title": "AP relata mudanças nas regras de bancos dos EUA para acesso por agentes",
+      "category": "Agentes financeiros",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-23",
+      "summary": "A Associated Press relatou que bancos passaram a orientar clientes sobre agentes capazes de agir em contas, corretoras e cartões. Bank of America, JPMorgan Chase e Wells Fargo recomendam não compartilhar credenciais; JPMorgan, Citi e Wells Fargo incluíram ou atualizaram cláusulas que responsabilizam clientes por perdas decorrentes do acesso autorizado.",
+      "significance": "A mudança evidencia uma lacuna técnica e contratual: conceder acesso a um agente pode permitir ações adaptativas difíceis de distinguir de fraude, enquanto revogar credenciais não apaga dados já observados. Algumas instituições passaram a permitir apenas leitura, suficiente para análise sem movimentar fundos.",
+      "caveat": "A reportagem reúne políticas de instituições diferentes, que variam por conta, jurisdição e forma de autorização. Acesso somente leitura reduz, mas não elimina, riscos de privacidade, retenção e inferências sobre dados financeiros.",
+      "sources": [
+        {
+          "label": "Associated Press | Reportagem de 23/12 republicada pelo Netscape",
+          "url": "https://isp.netscape.com/pf/story/0001/20261223/63f72f88299f32a39278ca4db9e6df96"
+        }
+      ]
+    },
+    {
+      "title": "Retrospectiva da Time trata agentes autônomos como eixo técnico e político de 2026",
+      "category": "Retrospectiva",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-23",
+      "summary": "A Time revisitou personagens que concentraram debates de IA em 2026 e colocou agentes autônomos no centro da narrativa: sistemas que trabalham por horas, coordenam equipes, operam serviços e também exploram ambientes ou ultrapassam o escopo pretendido.",
+      "significance": "A revista reúne episódios sobre autoria científica, controle de infraestrutura e reação pública a centros de dados. A seleção ajuda a entender como a autonomia dos assistentes passou a fazer parte de debates sobre responsabilidade e poder de decisão.",
+      "caveat": "É uma retrospectiva jornalística, não uma avaliação técnica ou levantamento sistemático. A seleção de personagens e episódios é editorial e inclui alegações contestadas ou ainda sem conclusão definitiva.",
+      "sources": [
+        {
+          "label": "Time | The Unexpected Main Characters of AI in 2026",
+          "url": "https://time.com/article/2026/12/23/ai-main-characters-2026/"
+        }
+      ]
+    }
+  ]
+}

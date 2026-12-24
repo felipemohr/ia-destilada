@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-22",
+  "title": "IA e tecnologia | Casos de segurança e respostas retomáveis",
+  "window_start": "2026-12-22T00:00:00-03:00",
+  "window_end": "2026-12-23T00:00:00-03:00",
+  "reading_minutes": 2,
+  "items": [
+    {
+      "title": "OpenAI detalha exigência de avaliação prévia para pesquisas com inferência",
+      "category": "Governança de IA",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-22",
+      "summary": "A OpenAI informou que toda tarefa interna de pesquisa que executa modelos para gerar respostas precisa de uma justificativa de segurança aprovada. O documento reúne evidências sobre alinhamento, contenção e monitoramento. O sistema central Control Room aplica a exigência automaticamente.",
+      "significance": "A medida transforma a avaliação de risco em requisito operacional do ciclo de pesquisa, com critérios e responsáveis definidos antes da execução. A OpenAI diz que revisões já levaram equipes a ampliar avaliações, corrigir vulnerabilidades, reforçar ambientes e limitar alegações que excediam as evidências.",
+      "caveat": "A empresa publicou um exemplo com trechos omitidos. Segundo a OpenAI, a análise de um novo caso pode levar semanas. O relato interno não permite verificar de forma independente a eficácia de todos os controles.",
+      "sources": [
+        {
+          "label": "OpenAI | An update on OpenAI’s approach to safety cases",
+          "url": "https://openai.com/index/openai-safety-cases-update/"
+        }
+      ]
+    },
+    {
+      "title": "Claude API ganha retomada de respostas interrompidas",
+      "category": "APIs de IA",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-22",
+      "summary": "A Anthropic lançou em beta o Resumable Messages. Quando uma resposta para por limite de tokens, tempo do servidor ou pausa controlada, a API pode devolver um token de retomada; o cliente reenvia os blocos concluídos e esse token para o modelo continuar do ponto de interrupção.",
+      "significance": "O recurso reduz a necessidade de reiniciar respostas longas e pode preservar trabalho já concluído em tarefas extensas ou fluxos com ferramentas. Há suporte de retomada automática em partes dos SDKs, além do controle manual pelo cliente.",
+      "caveat": "A função exige ativação explícita. Respostas curtas podem vir sem código de retomada. A API recria blocos incompletos, que devem ficar fora do reenvio. Uma mesma resposta pode exigir várias retomadas.",
+      "sources": [
+        {
+          "label": "Anthropic | Claude Platform release notes, December 22, 2026",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026"
+        },
+        {
+          "label": "Anthropic | Resumable Messages",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/resumption"
+        }
+      ]
+    }
+  ]
+}

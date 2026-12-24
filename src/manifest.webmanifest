@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "IA Destilada",
+  "short_name": "IA Destilada",
+  "description": "IA Destilada: notícias diárias de IA e tecnologia, com contexto, ressalvas e fontes.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111b1a",
+  "theme_color": "#111b1a",
+  "icons": [
+    {"src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-17",
+  "title": "IA e tecnologia | Hipóteses em biologia e busca multimodal na saúde",
+  "window_start": "2026-12-17T00:00:00-03:00",
+  "window_end": "2026-12-18T00:00:00-03:00",
+  "reading_minutes": 2,
+  "items": [
+    {
+      "title": "Anthropic abre catálogo de conjecturas biológicas geradas com agentes Claude",
+      "category": "IA para ciência",
+      "group": "Pesquisa e ciência",
+      "event_date": "2026-12-17",
+      "summary": "A Anthropic publicou o Claude Conjectures, catálogo aberto com várias centenas de ideias biológicas selecionadas entre dezenas de milhares de candidatos produzidos por equipes de agentes. Os sistemas analisaram dados públicos de genômica; outros agentes criticaram, tentaram reproduzir e priorizaram os achados, que depois passaram por refinamento dos cientistas da empresa.",
+      "significance": "O projeto mostra um fluxo multiagente aplicado à geração de hipóteses, com etapas explícitas de crítica, reprodução e triagem. A empresa também anunciou até US$ 100 milhões em bolsas para laboratórios testarem experimentalmente as conjecturas.",
+      "caveat": "As conjecturas são pistas de pesquisa, não descobertas validadas. A Anthropic afirma que algumas podem estar erradas e exige experimentos independentes; os resultados pertencem aos laboratórios participantes.",
+      "sources": [
+        {
+          "label": "Anthropic | Claude Conjectures",
+          "url": "https://www.anthropic.com/conjectures"
+        }
+      ]
+    },
+    {
+      "title": "Google abre modelo multimodal de embeddings para biomedicina",
+      "category": "IA para saúde",
+      "group": "Modelos",
+      "event_date": "2026-12-17",
+      "summary": "O Google lançou o EmbeddingGemma for Biomedicine, modelo aberto de 740 milhões de parâmetros que coloca imagens médicas, texto clínico e perfis de expressão gênica de célula única no mesmo espaço vetorial de 768 dimensões. O pacote ativa 270 milhões de parâmetros em texto e 440 milhões em texto com visão, com contexto de até 8.192 tokens.",
+      "significance": "A arquitetura permite busca e classificação multimodal em infraestrutura controlada pelo desenvolvedor, inclusive localmente. Embeddings podem ser reduzidos a 512 ou 256 dimensões para diminuir o índice vetorial, com perda média reportada de cerca de 0,7 ponto na configuração de 256 dimensões.",
+      "caveat": "É uma base de desenvolvimento, não um dispositivo médico. O próprio cartão exige validação, adaptação e correlação clínica; o codificador de áudio herdado não foi adaptado nem avaliado para biomedicina.",
+      "sources": [
+        {
+          "label": "Google | Anúncio de 17/12",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        },
+        {
+          "label": "Google | EmbeddingGemma for Biomedicine model card",
+          "url": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card"
+        }
+      ]
+    }
+  ]
+}

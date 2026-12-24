@@ -1,0 +1,107 @@
+{
+  "id": "2026-12-18",
+  "title": "IA e tecnologia | Provas matemáticas, voz e vídeo e controles para agentes",
+  "window_start": "2026-12-18T00:00:00-03:00",
+  "window_end": "2026-12-19T00:00:00-03:00",
+  "reading_minutes": 5,
+  "items": [
+    {
+      "title": "Cogentic coordena agentes Gemini para descobrir e formalizar provas",
+      "category": "IA para matemática",
+      "group": "Pesquisa e ciência",
+      "event_date": "2026-12-18",
+      "summary": "O Google Research apresentou resultados do Cogentic, sistema multiagente que usa modelos Gemini 4 para propor, testar, refinar e formalizar provas. O anúncio relata avanços em teoria dos números, jogos, combinatória, complexidade e aprendizado, entre eles um algoritmo polinomial para calcular um equilíbrio de Nash com erro aditivo de até 1/5 em jogos de dois jogadores.",
+      "significance": "O sistema distribui a busca de provas e a verificação formal entre agentes. No caso dos jogos, o Google relata que a garantia de erro caiu de cerca de 0,31 para 0,20. Um erro menor limita o ganho que cada jogador obteria ao mudar sozinho de estratégia.",
+      "caveat": "Os resultados variam de provas verificadas por especialistas a manuscritos ainda em preparação. O texto do Google também registra descobertas concorrentes e casos em que pesquisadores humanos já tinham obtido resultados relacionados.",
+      "sources": [
+        {
+          "label": "Google Research | Mathematical proof discovery with Gemini",
+          "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI propõe métricas para saber se humanos acompanham pesquisas feitas por agentes",
+      "category": "Supervisão de agentes",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-18",
+      "summary": "A OpenAI publicou investigações sobre quais decisões de maior impacto os agentes tomam durante pesquisas internas, como pesquisadores humanos as supervisionam e quanto compreendem dos sistemas usados. A proposta mede entendimento e controle, em vez de tratar presença humana como sinônimo de supervisão efetiva.",
+      "significance": "À medida que agentes executam partes maiores do ciclo de pesquisa, o risco deixa de ser apenas erro de saída: humanos podem aprovar resultados sem reconstruir as decisões que os produziram. Métricas de compreensão ajudam a identificar onde revisão, rastreabilidade e treinamento precisam melhorar.",
+      "caveat": "O estudo observa o ambiente interno da própria empresa e não demonstra que as métricas generalizam para outros laboratórios ou domínios. Supervisão mensurada também não elimina riscos de capacidade ou implantação.",
+      "sources": [
+        {
+          "label": "OpenAI | Staying in the loop",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ]
+    },
+    {
+      "title": "GPT-Live-1.2 passa a processar voz e vídeo simultaneamente",
+      "category": "Modelos multimodais",
+      "group": "Modelos",
+      "event_date": "2026-12-18",
+      "summary": "A OpenAI lançou o GPT-Live-1.2 com vídeo full duplex nativo: o modelo continua vendo e ouvindo enquanto fala, aceita câmera e compartilhamento de tela e pode ajustar a resposta conforme a cena muda. Tornou-se o modelo de voz padrão para planos Plus, Pro, Business e Enterprise e chegou à API.",
+      "significance": "O processamento contínuo reduz a rigidez de turnos em assistência visual e abre espaço para agentes audiovisuais que recebem interrupções, acompanham tarefas físicas e delegam raciocínio mais demorado sem encerrar a interação.",
+      "caveat": "Vídeo e tela dependem dos aplicativos móveis e do plano. A OpenAI alerta que o modelo pode perder movimentos rápidos, ler texto pequeno de forma errada ou afirmar que uma etapa foi concluída quando não foi.",
+      "sources": [
+        {
+          "label": "OpenAI | Introducing GPT-Live-1.2",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "OpenAI | GPT-Live-1.2 system card",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2/harmful-validation"
+        }
+      ]
+    },
+    {
+      "title": "n8n adiciona guardrails e aprovações fora do prompt dos agentes",
+      "category": "Infraestrutura de agentes",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-18",
+      "summary": "O n8n 3.7 ganhou regras que verificam mensagens, respostas, chamadas de ferramentas e retornos. Sete verificações prontas cobrem palavras bloqueadas, dados pessoais, segredos, URLs, jailbreak, conteúdo impróprio e desvio de tema; a ação pode bloquear, ocultar o trecho identificado ou enviar para revisão. Ferramentas também podem exigir aprovação própria.",
+      "significance": "As regras ficam fora das instruções do modelo. O orçamento por sessão pode interromper o agente. Já o orçamento mensal sinaliza o agente para revisão. Os registros mostram quais regras foram acionadas.",
+      "caveat": "Nada é ativado automaticamente em agentes existentes. O n8n diz que verificações baseadas em modelos não capturam tudo e acrescentam custo e latência; o recurso ainda não deve ser tratado como garantia de segurança.",
+      "sources": [
+        {
+          "label": "n8n | New in n8n Agents: Guardrails",
+          "url": "https://blog.n8n.io/new-in-n8n-agents-guardrails/"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI e Etched relatam 97% do teto estimado de desempenho em uma operação do Kimi-K3",
+      "category": "Sistemas de IA",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-18",
+      "summary": "Em 28 horas, modelos da OpenAI criaram e otimizaram uma rotina Gated MLA do Kimi-K3 até atingir 97% do teto estimado para essa operação. Em rotinas já otimizadas, a vazão por chip no processamento inicial do Kimi-K3 subiu 14,2%. Na geração do DeepSeek-V3.1, a velocidade subiu 27%, 49% e 116% com 1, 16 e 256 sequências simultâneas.",
+      "significance": "O experimento testa generalização de agentes de programação para uma arquitetura que não estava nos dados de treinamento. Se reproduzível, reduz o tempo para portar e ajustar inferência em aceleradores novos.",
+      "caveat": "As empresas mediram rotinas específicas. O teto depende dos limites de cálculo e de banda de memória. Os ganhos não representam uma aceleração equivalente do modelo inteiro.",
+      "sources": [
+        {
+          "label": "OpenAI | From better models to faster inference with Etched",
+          "url": "https://openai.com/index/faster-inference-with-etched/"
+        }
+      ]
+    },
+    {
+      "title": "NVIDIA descreve cinco controles externos para agentes que operam computadores",
+      "category": "Segurança de agentes",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-18",
+      "summary": "A NVIDIA detalhou cinco controles do NOCA, plataforma aberta que separa o agente da máquina que ele opera. O sistema limita permissões, confere se a tela mudou antes de agir, verifica o efeito de uma ação interrompida antes de repeti-la, vincula aprovações à chamada autorizada e exige evidência de conclusão.",
+      "significance": "A arquitetura trata o modelo como proponente, não como autoridade final. Isso reduz riscos comuns de interfaces mutáveis, interrupções e prompt injection, além de permitir comparar modelos sob o mesmo conjunto de controles.",
+      "caveat": "O NOCA é uma plataforma experimental, não uma prova de segurança. O agente ainda herda as permissões da conta da máquina-alvo, e algumas proteções dependem do modo de execução escolhido.",
+      "sources": [
+        {
+          "label": "NVIDIA Research | Five Controls That Help Keep Computer-Use Agents Within Scope",
+          "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+        },
+        {
+          "label": "NVIDIA | NOCA repository",
+          "url": "https://github.com/NVIDIA/NOCA"
+        }
+      ]
+    }
+  ]
+}

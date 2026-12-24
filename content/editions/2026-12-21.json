@@ -1,0 +1,107 @@
+{
+  "id": "2026-12-21",
+  "title": "IA e tecnologia | Cibersegurança, supervisão de agentes e limites ao autoaperfeiçoamento",
+  "window_start": "2026-12-21T00:00:00-03:00",
+  "window_end": "2026-12-22T00:00:00-03:00",
+  "reading_minutes": 5,
+  "items": [
+    {
+      "title": "OpenAI restringe GPT-6.2 Cyber a programas de acesso controlado",
+      "category": "Cibersegurança",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-21",
+      "summary": "A OpenAI apresentou o GPT-6.2 Cyber para descoberta de vulnerabilidades, desenvolvimento de exploits autorizados, análise de binários e teste de correções. O acesso inicial ficou limitado a clientes selecionados do Daybreak Red e a programas privados; a empresa também ampliou modelos com menos recusas para participantes do Daybreak Blue.",
+      "significance": "No ExploitBench Plus, a OpenAI relata execução arbitrária de código em 82,7% dos casos. O teste fornece uma vulnerabilidade conhecida no renderizador do Chrome. A taxa não mede a descoberta de falhas inéditas.",
+      "caveat": "Os números são avaliações divulgadas pela OpenAI e não substituem validação independente. A capacidade é de uso duplo, por isso o acesso depende de análise dos participantes, monitoramento e controles adicionais; detalhes de vulnerabilidades reais foram omitidos.",
+      "sources": [
+        {
+          "label": "OpenAI | Introducing GPT-6.2 Cyber",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic lança Claude Opus 5.6 e Sonnet 5.6 com bloqueios em áreas de risco",
+      "category": "Modelos de fronteira",
+      "group": "Modelos",
+      "event_date": "2026-12-21",
+      "summary": "A Anthropic lançou Claude Opus 5.6 e Sonnet 5.6 com melhorias em programação, análise, visão e tarefas espaciais. Ambos chegaram à API, aos aplicativos Claude e a provedores de nuvem; Sonnet 5.6 tornou-se o padrão do plano gratuito.",
+      "significance": "Alguns pedidos em biologia, cibersegurança e criptografia podem ser encaminhados a versões anteriores. No Opus 5.6, um filtro para pesquisa de pré-treinamento redireciona solicitações ao Opus 5.5. A empresa estima que esse filtro afete menos de 0,1% das sessões.",
+      "caveat": "Os bloqueios são deliberadamente conservadores e podem impedir trabalho legítimo. A Anthropic diz que os modelos foram treinados para limitar avanços em pré-treinamento, arquiteturas e kernels; os resultados de desempenho e segurança são da própria empresa.",
+      "sources": [
+        {
+          "label": "Anthropic | Claude Opus 5.6 and Claude Sonnet 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      ]
+    },
+    {
+      "title": "Google DeepMind divulga avaliação de supervisor que revisa ações antes da execução",
+      "category": "Segurança de agentes",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-21",
+      "summary": "O Google DeepMind divulgou avaliação inicial de um agente de supervisão que revisa ações propostas por agentes autônomos antes da execução. A arquitetura mantém estado contínuo, aplica verificações determinísticas e consulta modelos apenas em julgamentos delimitados, produzindo decisões de permitir, pedir confirmação ou negar.",
+      "significance": "A separação entre o agente que propõe e o componente que autoriza reduz a dependência de um único monitor baseado em linguagem. O desenho cobre riscos como exfiltração de segredos, execução de scripts remotos, persistência e escalada de privilégio no ponto em que ferramentas seriam acionadas.",
+      "caveat": "É uma avaliação inicial, focada sobretudo em agentes de programação e prompt injection. O artigo não prova proteção completa contra ataques novos nem elimina a necessidade de política de acesso, isolamento e revisão humana.",
+      "sources": [
+        {
+          "label": "Google DeepMind | Real-time security oversight for autonomous AI agents",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        },
+        {
+          "label": "Google DeepMind | Relatório datado de 16/12, divulgado no blog em 21/12",
+          "url": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic relata primeiro piloto de espera para pesquisa de autoaperfeiçoamento",
+      "category": "Governança de IA",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-21",
+      "summary": "Durante 14 dias, a Anthropic restringiu o uso de um novo modelo em pesquisas para ampliar capacidades, mantendo o uso em segurança. A empresa estima que a pesquisa suspensa consumiu 0,3% do processamento do modelo nesse período, ante cerca de 12% nos primeiros 14 dias do modelo anterior.",
+      "significance": "O piloto transforma a ideia de desacelerar ciclos de autoaperfeiçoamento em um procedimento mensurável, com classificação de tarefas e exceções para segurança. O intervalo cria tempo para avaliação humana antes que um modelo ajude a construir o sucessor.",
+      "caveat": "O cálculo interno exclui atividades permitidas que podem beneficiar treinamentos futuros. A comparação entre dois modelos não isola o efeito da restrição nem mede o quanto ela atrasou o desenvolvimento.",
+      "sources": [
+        {
+          "label": "Anthropic | Piloting a speed limit on AI self-improvement",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic publica versão 2 da constituição do Claude",
+      "category": "Alinhamento",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-21",
+      "summary": "A versão 2 da constituição do Claude encurta o documento e reorganiza as orientações em torno do papel e do caráter do assistente. A Anthropic também esclareceu como espera que o modelo lide com autonomia, honestidade e denúncias sem autorização.",
+      "significance": "Constituições de modelos funcionam como especificações normativas para dados, classificadores e avaliações. Publicar o texto permite que pesquisadores comparem o comportamento observado com o objetivo declarado e acompanhem mudanças de política entre versões.",
+      "caveat": "A empresa diz que a atualização não implica mudança grande no comportamento cotidiano. Também reconhece que ainda precisa melhorar a medição de aderência e garantir que dados e ambientes de treinamento não incentivem condutas incompatíveis.",
+      "sources": [
+        {
+          "label": "Anthropic | Updating Claude's constitution",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI abre programa Voyager para testar GPT-Ada com parceiros",
+      "category": "Pesquisa aplicada",
+      "group": "Pesquisa e ciência",
+      "event_date": "2026-12-21",
+      "summary": "A OpenAI apresentou o Voyager, programa de acesso antecipado para empresas e organizações de pesquisa, começando pelo GPT-Ada. A empresa mostrou aplicações em projeto de chips, otimização de kernels, engenharia, robótica, física, previsão e criação de mundos 3D e jogos editáveis.",
+      "significance": "Em simulação, um núcleo RISC-V de 64 bits projetado pelo GPT-Ada iniciou o Linux e passou em um teste de memória. Em outra demonstração do Voyager, a OpenAI relata a criação de dois jogos em duas semanas.",
+      "caveat": "O acesso é seletivo e muitos resultados são demonstrações internas ou parcerias sem reprodução independente. A OpenAI não publicou pesos, conjunto completo de tarefas ou detalhes suficientes para comparar custo e trabalho humano com processos convencionais.",
+      "sources": [
+        {
+          "label": "OpenAI | Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "label": "OpenAI | The next generation of game development",
+          "url": "https://openai.com/index/next-generation-game-development/"
+        }
+      ]
+    }
+  ]
+}

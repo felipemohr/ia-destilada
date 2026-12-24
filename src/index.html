@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111b1a" media="(prefers-color-scheme: dark)">
+<meta name="description" content="IA Destilada: notícias diárias de IA e tecnologia, com contexto, ressalvas e fontes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="IA Destilada">
+<meta property="og:title" content="IA Destilada">
+<meta property="og:description" content="Notícias diárias de IA e tecnologia, com contexto, ressalvas e fontes.">
+<meta property="og:url" content="https://felipemohr.github.io/ia-destilada/">
+<meta property="og:image" content="https://felipemohr.github.io/ia-destilada/icons/icone-512.png">
+<meta property="og:image:alt" content="Gota com linhas de texto, símbolo da IA Destilada">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-title" content="IA Destilada">
+<title>IA Destilada</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="t">
+  <h1><a href="#/"><svg class="drop" viewBox="24 10 52 78" aria-hidden="true" focusable="false"><path d="M50 12 71.9 45.9A26 26 0 1 1 28.1 45.9Z"/></svg>IA Destilada</a></h1>
+  <input type="search" id="q" aria-label="Buscar em todo o histórico" placeholder="Buscar no histórico" autocomplete="off">
+</header>
+<nav class="tabs" id="tabs" aria-label="Visão">
+  <a data-tab="dia" href="#/">Dia</a>
+  <a data-tab="semana" href="#/semana">Semana</a>
+  <a data-tab="mes" href="#/mes">Mês</a>
+  <a data-tab="tudo" href="#/tudo">Tudo</a>
+  <a data-tab="resumo" href="#/resumo">Resumo da semana</a>
+  <a data-tab="salvas" href="#/salvas">Salvas</a>
+</nav>
+<div id="period" class="period" hidden></div>
+<div id="calendar" class="calendar" hidden></div>
+<div id="strip" class="g" hidden></div>
+<div id="groups" class="v" role="group" aria-label="Filtrar por grupo" hidden></div>
+<p id="status" class="e" role="status"></p>
+<main id="view"><noscript><p class="a">Ative o JavaScript para ler a newsletter.</p></noscript></main>
+<footer class="e">As marcas de lida e salva ficam só neste aparelho. Para abrir como aplicativo, use “Adicionar à tela inicial” no menu do navegador.</footer>
+</div>
+</body>
+</html>
