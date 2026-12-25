@@ -7,30 +7,44 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "icons"
 BG, INK = (28, 28, 32), (246, 243, 236)
-# Contornos de I e A, os mesmos do logotipo (Bricolage Grotesque, licença OFL). Unidade: 1/1000 do corpo.
-LETTERS = [[(40, 0), (40, -660), (203, -660), (203, 0)],
-           [(233, 0), (454, -660), (664, -660), (884, 0), (709, 0), (561, -529), (555, -529), (406, 0)],
-           [(358, -117), (358, -231), (779, -231), (779, -117)]]
-SCALE = 0.076
+# Contornos de I e A, os mesmos do logotipo (Emblema One, licença OFL), em segmentos retos. Unidade: 1/1000 do corpo.
+LETTERS = [
+    [(262, 0), (35, 0), (66, -149), (93, -304), (114, -465), (130, -633), (131, -636), (134, -641), (139, -646),
+     (146, -652), (154, -657), (161, -661), (167, -664), (173, -665), (400, -665), (369, -517), (343, -362),
+     (321, -200), (305, -32), (304, -29), (301, -24), (296, -19), (289, -13), (282, -7), (275, -3), (268, -1),
+     (262, 0)],
+    [(962, 0), (735, 0), (715, -147), (692, -284), (666, -411), (639, -527), (652, -556), (665, -583), (676, -608),
+     (687, -633), (689, -637), (693, -641), (698, -647), (705, -652), (712, -658), (718, -661), (724, -664),
+     (729, -665), (885, -665), (896, -589), (908, -509), (923, -425), (939, -336), (956, -249), (972, -170),
+     (989, -97), (1005, -32), (1004, -29), (1001, -24), (996, -19), (989, -13), (982, -7), (975, -3), (968, -1),
+     (962, 0)],
+    [(572, -86), (573, -32), (572, -29), (569, -24), (564, -19), (557, -13), (550, -7), (543, -3), (536, -1), (530,
+     0), (374, 0), (418, -79), (473, -185), (538, -319), (614, -479), (616, -473), (617, -464), (618, -455),
+     (618, -444), (618, -431), (616, -416), (614, -399), (612, -378), (608, -356), (604, -332), (600, -305),
+     (595, -277), (590, -249), (586, -224), (582, -202), (580, -183), (612, -177), (640, -171), (663, -165),
+     (682, -159), (681, -145), (679, -133), (676, -123), (672, -115), (647, -113), (621, -110), (596, -106),
+     (572, -102)],
+]
+SCALE = 0.0763
 
-# Coordenadas em uma grade de 100 x 100
-SHAPES = [(INK, [(50 + (x - 462) * SCALE, 50 + (y + 330) * SCALE) for x, y in points]) for points in LETTERS]
+# Coordenadas em uma grade de 100 x 100. Os contornos são pintados juntos, para os furos das letras ficarem vazados.
+SHAPES = [(INK, [[(50 + (x - 520) * SCALE, 50 + (y + 332) * SCALE) for x, y in points] for points in LETTERS])]
 
 
 def png(size, scale):
     """scale < 1 encolhe o desenho para a área segura dos ícones com máscara."""
     lines = 4                                   # sublinhas por pixel; na horizontal a cobertura é exata
     rows = bytearray()
-    shapes = [(color, [(((x - 50) * scale + 50) * size / 100, ((y - 50) * scale + 50) * size / 100) for x, y in points])
-              for color, points in SHAPES]
+    shapes = [(color, [[(((x - 50) * scale + 50) * size / 100, ((y - 50) * scale + 50) * size / 100) for x, y in points]
+                       for points in outlines]) for color, outlines in SHAPES]
     for py in range(size):
         row = [list(BG) for _ in range(size)]
-        for color, points in shapes:
+        for color, outlines in shapes:
             cover = [0.0] * size
             for sub in range(lines):
                 y = py + (sub + .5) / lines
                 cuts = sorted(ax + (y - ay) * (bx - ax) / (by - ay)
-                              for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]) if (ay > y) != (by > y))
+                              for points in outlines for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]) if (ay > y) != (by > y))
                 for left, right in zip(cuts[::2], cuts[1::2]):
                     for px in range(max(0, int(left)), min(size, math.ceil(right))):
                         cover[px] += max(0, min(right, px + 1) - max(left, px)) / lines
@@ -50,9 +64,9 @@ def png(size, scale):
 def svg():
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">',
              '<rect width="100" height="100" rx="20" fill="#%02x%02x%02x"/>' % BG]
-    for color, points in SHAPES:
-        parts.append('<polygon points="%s" fill="#%02x%02x%02x"/>'
-                     % (" ".join(f"{x:.2f},{y:.2f}" for x, y in points), *color))
+    for color, outlines in SHAPES:
+        path = "".join("M" + " ".join(f"{x:.2f},{y:.2f}" for x, y in points) + "Z" for points in outlines)
+        parts.append('<path fill-rule="evenodd" d="%s" fill="#%02x%02x%02x"/>' % (path, *color))
     return "".join(parts) + "</svg>\n"
 
 

@@ -103,7 +103,7 @@ Sem arquivo para a semana, a página mostra que ainda não há resumo.
 
 ## Créditos e licenças
 
-- **Logo e ícone:** contornos da fonte [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), licença SIL Open Font License 1.1.
+- **Logo e ícone:** contornos da fonte [Emblema One](https://fonts.google.com/specimen/Emblema+One), licença SIL Open Font License 1.1.
 - **Mascotes** (`src/equipe/`): são do OpenBot, sob a licença [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Só podem ser usados sem fins comerciais. Se o site passar a ter anúncios, assinatura ou outro uso comercial, retire os mascotes ou obtenha uma licença. O aviso exigido acompanha as imagens em `src/equipe/LICENCA.txt`.
 
 > Required Notice: Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością.
