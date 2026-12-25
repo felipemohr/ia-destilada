@@ -164,10 +164,23 @@ class Build(unittest.TestCase):
         worker = (self.out / "sw.js").read_text(encoding="utf-8")
         self.assertNotRegex(worker, r"__[A-Z]+__")
 
+    def test_share_preview_image(self):
+        self.day("2026-01-05")
+        self.run_build()
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        tags = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">', html))
+        self.assertTrue(tags["og:image"].startswith(tags["og:url"]))
+        self.assertEqual(tags["og:image"], tags["twitter:image"])
+        image = (self.out / tags["og:image"].removeprefix(tags["og:url"])).read_bytes()
+        self.assertLess(len(image), 300_000)  # arquivos grandes podem ficar sem preview em alguns aplicativos
+        frame = image.index(b"\xff\xc0")
+        height, width = struct.unpack(">HH", image[frame + 5:frame + 9])
+        self.assertEqual((str(width), str(height)), (tags["og:image:width"], tags["og:image:height"]))
+
     def test_public_project_has_no_private_traces(self):
         for path in ROOT.rglob("*"):
             parts = path.relative_to(ROOT).parts
-            if path.is_file() and not {"dist", "__pycache__", ".git"} & set(parts) and path.suffix not in (".png", ".webp"):
+            if path.is_file() and not {"dist", "__pycache__", ".git"} & set(parts) and path.suffix not in (".png", ".webp", ".jpg"):
                 body = path.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"/(?:var/lib|home|Users)/\w|[\w.]+@(?:gmail|outlook|hotmail)\.", body), path)
 

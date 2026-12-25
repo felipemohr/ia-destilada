@@ -100,6 +100,7 @@ Sem arquivo para a semana, a página mostra que ainda não há resumo.
 - **Navegação:** as setas em Dia, Semana e Resumo vão para a semana anterior ou seguinte que tenha edições. Em Dia, o site mantém o mesmo dia da semana ou abre a edição mais próxima dele. O calendário abre sobre a página e fecha com Esc, com um clique fora ou ao escolher um dia.
 - **Equipe:** a partir de 1240 px de largura, os agentes ficam de pé nas laterais, fixos na borda de baixo da tela. Em telas menores, sem espaço lateral, ficam no fim da página. Nome e função aparecem ao passar o mouse, tocar ou usar Tab. Em telas de toque, o nome fica sempre visível.
 - **Ícone:** desenhado por `tools/make_icons.py`.
+- **Preview de links:** `src/preview-agentes.jpg` (1200 x 630) é a imagem que aparece ao compartilhar o site. Os aplicativos guardam a imagem pelo endereço: ao trocá-la, use outro nome de arquivo e atualize `build.py` e `src/index.html`.
 
 ## Créditos e licenças
 
