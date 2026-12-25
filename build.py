@@ -17,7 +17,7 @@ GROUPS = ("Modelos", "Agentes e ferramentas", "Pesquisa e ciência", "Infraestru
           "Segurança e alinhamento", "Mercado e governança")
 SHELL = ("index.html", "app.css", "app.js", "manifest.webmanifest",
          "icons/icone.svg", "icons/icone-180.png", "icons/icone-192.png",
-         "icons/icone-512.png", "icons/icone-mascara-512.png", "icons/gotas.svg",
+         "icons/icone-512.png", "icons/icone-mascara-512.png", "icons/fundo.svg", "equipe/LICENCA.txt",
          *(f"equipe/{name}.webp" for name in ("nexus", "tony", "sofia", "clark", "lois")))
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
@@ -119,10 +119,10 @@ def edition(raw):
 
 
 def weekly(raw):
-    monday = day_of(raw.get("week_start"), "week_start")
-    if monday.weekday() != 0:
-        raise ValueError("week_start deve ser uma segunda-feira")
-    out = {"week_start": monday.isoformat(), "title": text(raw, "title")}
+    sunday = day_of(raw.get("week_start"), "week_start")
+    if sunday.weekday() != 6:
+        raise ValueError("week_start deve ser um domingo")
+    out = {"week_start": sunday.isoformat(), "title": text(raw, "title")}
     if intro := text(raw, "intro", True):
         out["intro"] = intro
     out["highlights"] = []
@@ -132,10 +132,10 @@ def weekly(raw):
         if not isinstance(days, list):
             raise ValueError("days deve ser uma lista de datas")
         for value in days:
-            if not 0 <= (day_of(value, "days") - monday).days <= 6:
+            if not 0 <= (day_of(value, "days") - sunday).days <= 6:
                 raise ValueError(f"destaque {number}: {value} está fora da semana")
         entry["days"] = days
-        entry["sources"] = sources(item, f"semana {monday}, destaque {number}", True)
+        entry["sources"] = sources(item, f"semana {sunday}, destaque {number}", True)
         out["highlights"].append(entry)
     if not out["highlights"]:
         raise ValueError("highlights não pode ficar vazio")

@@ -2,7 +2,7 @@
 (() => {
 const D = document, $ = id => D.getElementById(id);
 const MONTHS = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(" ");
-const WEEK = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"];
+const WEEK = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 const PAGE = 10;               // dias por lote nas listas longas
 const PREFIX = "IA e tecnologia | ";
 
@@ -10,8 +10,8 @@ const PREFIX = "IA e tecnologia | ";
 const toDate = s => new Date(s + "T00:00:00Z");
 const iso = d => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = toDate(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
-const weekday = s => (toDate(s).getUTCDay() + 6) % 7;
-const monday = s => addDays(s, -weekday(s));
+const weekday = s => toDate(s).getUTCDay();   // 0 é domingo, o primeiro dia da semana
+const weekStart = s => addDays(s, -weekday(s));
 const dayNum = s => Number(s.slice(8));
 const monthName = m => `${MONTHS[Number(m.slice(5, 7)) - 1]} de ${m.slice(0, 4)}`;
 const longDate = s => `${WEEK[weekday(s)]}, ${dayNum(s)} de ${monthName(s)}`;
@@ -181,7 +181,7 @@ function dayCell(d, selected, top) {
            : el("span", {class: "off"}, inner);
 }
 function drawStrip(selected) {
-  const start = monday(selected);
+  const start = weekStart(selected);
   $("strip").hidden = false;
   $("strip").replaceChildren(...WEEK.map((name, i) => dayCell(addDays(start, i), selected, name.slice(0, 3))));
 }
@@ -314,7 +314,7 @@ function weekLabel(w) {
 // Edição da semana no mesmo dia da semana ou, se não houver, no dia mais próximo.
 function sameWeekday(w, day) {
   const far = d => Math.abs(weekday(d) - weekday(day));
-  return days.filter(d => monday(d) === w).reduce((a, b) => far(b) <= far(a) ? b : a);
+  return days.filter(d => weekStart(d) === w).reduce((a, b) => far(b) <= far(a) ? b : a);
 }
 // Setas de dia e semana: a semana anterior e a próxima que têm edições.
 function weekArrows(w, weeks, target) {
@@ -339,23 +339,23 @@ async function render(focus) {
   if ($("q").value.trim() !== route.q) $("q").value = route.q;
 
   // Período e datas
-  const weeksWithDays = [...new Set(days.map(monday))];
-  const inWeek = w => days.filter(d => monday(d) === w);
+  const weeksWithDays = [...new Set(days.map(weekStart))];
+  const inWeek = w => days.filter(d => weekStart(d) === w);
   let dates = [...days].reverse(), label = "", prev = null, next = null, wanted = null;
   if (name === "dia") {
     wanted = validDate(route.a) ? route.a : latest;
     if (wanted) {
       anchor = wanted;
       dates = byDay.has(wanted) ? [wanted] : [];
-      label = weekLabel(monday(wanted));
-      [prev, next] = weekArrows(monday(wanted), weeksWithDays, w => link("dia", sameWeekday(w, wanted), "", route.g));
+      label = weekLabel(weekStart(wanted));
+      [prev, next] = weekArrows(weekStart(wanted), weeksWithDays, w => link("dia", sameWeekday(w, wanted), "", route.g));
     }
   } else if (name === "semana" || name === "mes") {
     const month = name === "mes";
-    const bucket = month ? d => d.slice(0, 7) : monday;
+    const bucket = month ? d => d.slice(0, 7) : weekStart;
     const valid = month ? validMonth(route.a) : validDate(route.a);
     if (latest) {
-      wanted = valid ? (month ? route.a : monday(route.a)) : bucket(anchor || latest);
+      wanted = valid ? (month ? route.a : weekStart(route.a)) : bucket(anchor || latest);
       dates = dates.filter(d => bucket(d) === wanted);
       if (dates.length && (!anchor || bucket(anchor) !== wanted)) anchor = dates[0];
       if (month) {
@@ -376,17 +376,17 @@ async function render(focus) {
     const tab = a.dataset.tab;
     a.setAttribute("aria-current", tab === name ? "page" : "false");
     const at = anchor || latest;
-    const target = !at || tab === "salvas" || tab === "resumo" ? "" : tab === "dia" ? at : tab === "mes" ? at.slice(0, 7) : tab === "semana" ? monday(at) : "";
+    const target = !at || tab === "salvas" || tab === "resumo" ? "" : tab === "dia" ? at : tab === "mes" ? at.slice(0, 7) : tab === "semana" ? weekStart(at) : "";
     a.href = tab === "resumo" ? "#/resumo" : link(tab, target);
   });
 
   if (name === "resumo") {
     $("calendar").hidden = true;
     const weeks = Object.keys(index.weeks).sort();
-    const w = validDate(route.a) ? monday(route.a) : weeks.at(-1) || (latest && monday(latest));
+    const w = validDate(route.a) ? weekStart(route.a) : weeks.at(-1) || (latest && weekStart(latest));
     view.replaceChildren();
     if (!w) return view.replaceChildren(empty("Ainda não há edições."));
-    const all = [...new Set([...weeks, ...days.map(monday)])].sort();
+    const all = [...new Set([...weeks, ...days.map(weekStart)])].sort();
     periodBar(weekLabel(w), ...weekArrows(w, all, x => `#/resumo/${x}`), inWeek(w));
     $("period").querySelector(".cal").remove();
     D.title = "Resumo da semana · IA Destilada";
@@ -394,7 +394,7 @@ async function render(focus) {
     if (index.weeks[w]) data = await file(index.weeks[w]);
     if (stale()) return;
     view.replaceChildren(data ? summaryBlock(data)
-      : empty("Ainda não há resumo desta semana. Ele é publicado aos domingos.",
+      : empty("Ainda não há resumo desta semana. A semana vai de domingo a sábado.",
               el("p", null, el("a", {href: link("semana", w, "", -1)}, "Ver as matérias da semana"))));
     return;
   }
@@ -405,7 +405,7 @@ async function render(focus) {
     dates = dates.filter(d => keys.some(k => k.startsWith(d + "/")));
     D.title = "Salvas · IA Destilada";
   } else {
-    periodBar(label, prev, next, name === "dia" && wanted ? inWeek(monday(wanted)) : dates);
+    periodBar(label, prev, next, name === "dia" && wanted ? inWeek(weekStart(wanted)) : dates);
     if (name === "tudo") $("period").querySelectorAll(".arrow").forEach(a => a.remove());
     drawCalendar();
     if (name === "dia" && wanted) drawStrip(wanted);
@@ -443,7 +443,7 @@ async function render(focus) {
   const nodes = shown.map(([ed, items]) => section(ed, items, single));
   if (!nodes.length) {
     nodes.push(name === "salvas" && !savedMarks.all().length
-      ? empty("Nada salvo ainda. Abra uma matéria e toque em “Salvar para depois”.")
+      ? empty("Nada salvo ainda. Abra uma matéria e toque em “Salvar para depois”. As matérias salvas ficam só neste aparelho.")
       : name === "dia" && !filtering
       ? empty("Não há edição nesta data.", el("p", null, el("a", {href: "#/"}, "Ir para a mais recente")))
       : empty("Nenhuma matéria encontrada neste período.",

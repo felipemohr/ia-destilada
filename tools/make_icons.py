@@ -1,37 +1,20 @@
 #!/usr/bin/env python3
-"""Desenha o ícone da marca (a letra i com uma gota no lugar do pingo) em SVG e PNG."""
+"""Desenha o ícone da marca (as letras IA do logotipo) em SVG e PNG."""
 import math
 import struct
 import zlib
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "icons"
-BG, INK, DROP = (28, 28, 32), (246, 243, 236), (236, 148, 98)
-# Contorno do i sem pingo, o mesmo do logotipo (Newsreader, licença OFL). Unidade: 1/1000 do corpo.
-LETTER = [(219, -477), (217, -378), (217, -39), (280, -18), (280, 0), (25, 0), (25, -18), (88, -39), (88, -363),
-          (85, -367), (81, -370), (77, -374), (72, -378), (67, -382), (61, -386), (55, -391), (49, -395), (42, -400),
-          (36, -404), (29, -408), (22, -413), (22, -428), (206, -477)]
-SCALE = 0.093
-
-
-def bezier(a, b, c, d, steps=24):
-    for n in range(steps + 1):
-        t = n / steps
-        yield tuple((1 - t) ** 3 * a[i] + 3 * t * (1 - t) ** 2 * b[i] + 3 * t * t * (1 - t) * c[i] + t ** 3 * d[i]
-                    for i in (0, 1))
-
-
-def drop(cx, top, bottom, width):
-    r = width / 2
-    cy, h = bottom - r, bottom - top
-    right = list(bezier((cx, top), (cx + .18 * width, top + .3 * h), (cx + r, cy - .42 * r), (cx + r, cy)))
-    base = [(cx + r * math.cos(math.pi * n / 48), cy + r * math.sin(math.pi * n / 48)) for n in range(1, 48)]
-    return right + base + [(2 * cx - x, y) for x, y in reversed(right)]
-
+BG, INK = (28, 28, 32), (246, 243, 236)
+# Contornos de I e A, os mesmos do logotipo (Bricolage Grotesque, licença OFL). Unidade: 1/1000 do corpo.
+LETTERS = [[(40, 0), (40, -660), (203, -660), (203, 0)],
+           [(233, 0), (454, -660), (664, -660), (884, 0), (709, 0), (561, -529), (555, -529), (406, 0)],
+           [(358, -117), (358, -231), (779, -231), (779, -117)]]
+SCALE = 0.076
 
 # Coordenadas em uma grade de 100 x 100
-SHAPES = [(INK, [(50 + (x - 151) * SCALE, 84 + y * SCALE) for x, y in LETTER]),
-          (DROP, drop(50, 13, 35.5, 16.5))]
+SHAPES = [(INK, [(50 + (x - 462) * SCALE, 50 + (y + 330) * SCALE) for x, y in points]) for points in LETTERS]
 
 
 def png(size, scale):

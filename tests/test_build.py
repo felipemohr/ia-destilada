@@ -104,12 +104,17 @@ class Build(unittest.TestCase):
         self.day("2026-01-05")
         shutil.copy(FIX / "semanal-exemplo.json", self.src / "resumo.json")
         self.run_build()
-        self.assertEqual(list(self.index()["weeks"]), ["2026-01-05"])
-        self.assertTrue((self.content / "weekly/2026-01-05.json").is_file())
+        self.assertEqual(list(self.index()["weeks"]), ["2026-01-04"])
+        self.assertTrue((self.content / "weekly/2026-01-04.json").is_file())
         bad = json.loads((FIX / "semanal-exemplo.json").read_text(encoding="utf-8"))
-        bad["week_start"] = "2026-01-06"
+        bad["week_start"] = "2026-01-05"
         self.save(bad, "resumo.json")
-        self.assertIn("segunda-feira", self.run_build(ok=False))
+        self.assertIn("domingo", self.run_build(ok=False))
+        for day, ok in (("2026-01-10", True), ("2026-01-11", False)):      # sábado fecha a semana
+            week = json.loads((FIX / "semanal-exemplo.json").read_text(encoding="utf-8"))
+            week["highlights"][0]["days"] = [day]
+            self.save(week, "resumo.json")
+            self.run_build(ok=ok)
 
     def test_no_weekly_no_editions(self):
         self.run_build()
@@ -144,8 +149,7 @@ class Build(unittest.TestCase):
         self.day("2026-01-05")
         self.run_build()
         html = (self.out / "index.html").read_text(encoding="utf-8")
-        external = re.findall(r'<a href="(https://[^"]+)" target="_blank" rel="noopener noreferrer">', html)
-        local = set(re.findall(r'(?:href|src)="([^"]*)"', html)) - set(external)
+        local = set(re.findall(r'(?:href|src)="([^"]*)"', html))
         css = (self.out / "app.css").read_text(encoding="utf-8")
         for url in local | set(re.findall(r"url\(([^)]*)\)", css)):
             self.assertFalse(url.startswith(("/", "http")), url)

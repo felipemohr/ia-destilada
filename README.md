@@ -62,11 +62,11 @@ Só endereços `http` e `https` viram links. Arquivos cujo `id` não é uma data
 
 ## Formato do resumo da semana
 
-Opcional. A semana vai de segunda a domingo e o resumo é publicado no domingo. O arquivo pode ficar direto em `content/weekly/AAAA-MM-DD.json` (data da segunda-feira) ou entrar por `--import`, que aceita mais de uma pasta.
+Opcional. A semana vai de domingo a sábado. O arquivo pode ficar direto em `content/weekly/AAAA-MM-DD.json` (data do domingo que abre a semana) ou entrar por `--import`, que aceita mais de uma pasta.
 
 | Campo | Obrigatório | Conteúdo |
 |---|---|---|
-| `week_start` | sim | Segunda-feira da semana, `AAAA-MM-DD` |
+| `week_start` | sim | Domingo que abre a semana, `AAAA-MM-DD` |
 | `title` | sim | Título |
 | `intro` | não | Abertura, texto simples |
 | `highlights` | sim | Lista com pelo menos um destaque |
@@ -77,7 +77,7 @@ Opcional. A semana vai de segunda a domingo e o resumo é publicado no domingo. 
 
 ```json
 {
-  "week_start": "2026-01-05",
+  "week_start": "2026-01-04",
   "title": "EXEMPLO: título do resumo",
   "intro": "EXEMPLO: abertura.",
   "highlights": [
@@ -91,20 +91,20 @@ Sem arquivo para a semana, a página mostra que ainda não há resumo.
 
 ## Como o site funciona
 
-- **Endereços:** `#/dia/2026-12-23`, `#/dia/2026-12-23/<código da matéria>`, `#/semana/2026-12-21`, `#/mes/2026-12`, `#/tudo`, `#/resumo/2026-12-14`, `#/salvas`. Busca e grupo entram como `?q=texto&g=0`.
+- **Endereços:** `#/dia/2026-12-23`, `#/dia/2026-12-23/<código da matéria>`, `#/semana/2026-12-20`, `#/mes/2026-12`, `#/tudo`, `#/resumo/2026-12-13`, `#/salvas`. Busca e grupo entram como `?q=texto&g=0`.
 - **Link de matéria:** o código vem do endereço da primeira fonte. Corrigir o título ou mudar a ordem não quebra o link; trocar a primeira fonte quebra.
 - **Dados:** `data/index.json` lista as datas. Cada mês é um arquivo baixado só quando necessário. A busca em todo o histórico baixa todos os meses.
 - **Lidas e salvas:** ficam no `localStorage` do aparelho. Não há sincronização, e limpar os dados do navegador apaga as marcas.
 - **Sem conexão:** o service worker busca sempre na rede primeiro. Sem rede, mostra o que já foi visto; meses nunca abertos não ficam disponíveis.
 - **Conexão instável:** cada download tem prazo (8, 15 e 30 segundos) e três tentativas. Enquanto isso aparece “Carregando as notícias”; se nada der certo, aparece o botão para tentar de novo.
 - **Navegação:** as setas em Dia, Semana e Resumo vão para a semana anterior ou seguinte que tenha edições. Em Dia, o site mantém o mesmo dia da semana ou abre a edição mais próxima dele. O calendário abre sobre a página e fecha com Esc, com um clique fora ou ao escolher um dia.
-- **Laterais:** a partir de 1240 px de largura, os créditos da equipe ficam ao lado do conteúdo. Em telas menores, ficam no fim da página.
+- **Equipe:** a partir de 1240 px de largura, os agentes ficam de pé nas laterais, fixos na borda de baixo da tela. Em telas menores, sem espaço lateral, ficam no fim da página. Nome e função aparecem ao passar o mouse, tocar ou usar Tab. Em telas de toque, o nome fica sempre visível.
 - **Ícone:** desenhado por `tools/make_icons.py`.
 
 ## Créditos e licenças
 
-- **Logo:** contornos da fonte [Newsreader](https://github.com/productiontype/Newsreader), licença SIL Open Font License 1.1, com o pingo do "i" trocado por uma gota.
-- **Mascotes** (`src/equipe/`): são do OpenBot, sob a licença [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Só podem ser usados sem fins comerciais. Se o site passar a ter anúncios, assinatura ou outro uso comercial, retire os mascotes ou obtenha uma licença.
+- **Logo e ícone:** contornos da fonte [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), licença SIL Open Font License 1.1.
+- **Mascotes** (`src/equipe/`): são do OpenBot, sob a licença [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Só podem ser usados sem fins comerciais. Se o site passar a ter anúncios, assinatura ou outro uso comercial, retire os mascotes ou obtenha uma licença. O aviso exigido acompanha as imagens em `src/equipe/LICENCA.txt`.
 
 > Required Notice: Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością.
 > Required Notice: For a commercial license, contact licenses@openbot.run.
