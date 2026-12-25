@@ -134,16 +134,43 @@ function chips(dates) {
   box.hidden = !box.children.length;
 }
 function arrow(label, target, symbol) {
-  return target ? el("a", {href: target, "aria-label": label, class: "arrow"}, symbol)
+  return target ? el("a", {href: target, "aria-label": label, title: label, class: "arrow"}, symbol)
                 : el("span", {class: "arrow off", "aria-hidden": "true"}, symbol);
 }
-function periodBar(label, prev, next) {
+function periodBar(label, prev, next, dates) {
   const box = $("period");
   box.hidden = false;
+  const used = [...box.querySelectorAll(".arrow")].indexOf(D.activeElement);   // teclado: o foco fica na seta usada
+  const total = dates.reduce((n, d) => n + byDay.get(d).n, 0);
   box.replaceChildren(
-    arrow("Anterior", prev, "←"), el("strong", null, label), arrow("Próximo", next, "→"),
-    el("button", {type: "button", class: "cal", "aria-expanded": String(calendarOpen), "aria-controls": "calendar",
-      onclick: e => { calendarOpen = !calendarOpen; calendarMonth = null; e.currentTarget.setAttribute("aria-expanded", String(calendarOpen)); drawCalendar(); }}, "Calendário"));
+    prev ? arrow(...prev, "←") : arrow("", null, "←"),
+    el("p", null, el("strong", null, label), el("small", null, `${plural(dates.length, "edição", "edições")} · ${stories(total)}`)),
+    next ? arrow(...next, "→") : arrow("", null, "→"),
+    el("button", {type: "button", class: "cal", "aria-expanded": String(calendarOpen), "aria-haspopup": "dialog", "aria-controls": "calendar",
+      onclick: () => toggleCalendar(!calendarOpen)}, calendarIcon(), el("span", {class: "wide"}, "Calendário")));
+  if (used >= 0) {
+    const arrows = box.querySelectorAll(".arrow");
+    (arrows[used].href ? arrows[used] : arrows[1 - used]).focus({preventScroll: true});
+  }
+}
+function calendarIcon() {
+  const svg = D.createElementNS("http://www.w3.org/2000/svg", "svg"), path = D.createElementNS(svg.namespaceURI, "path");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", "M2 3.5h12V14H2zM2 7h12M5 1.5v3M11 1.5v3");
+  svg.append(path);
+  return svg;
+}
+// O calendário abre por cima da página. Fecha ao escolher, tocar fora, sair com Tab ou apertar Esc.
+function toggleCalendar(open, refocus) {
+  if (open === calendarOpen) return;
+  calendarOpen = open;
+  calendarMonth = null;
+  const button = $("period").querySelector(".cal");
+  button?.setAttribute("aria-expanded", String(open));
+  drawCalendar();
+  if (open) ($("calendar").querySelector("[aria-current]") || $("calendar").querySelector("a")).focus({preventScroll: true});
+  else if (refocus) button?.focus();
 }
 const dots = x => el("span", {class: "dots"}, x.g.slice(0, 6).map(g => el("u", {class: "k" + g})));
 function dayCell(d, selected, top) {
@@ -164,10 +191,15 @@ function drawCalendar() {
   if (box.hidden || !days.length) return;
   const first = days[0].slice(0, 7), last = days.at(-1).slice(0, 7);
   const m = calendarMonth || (anchor || days.at(-1)).slice(0, 7);
-  const go = n => () => { calendarMonth = addMonth(m, n); drawCalendar(); };
+  const go = n => () => {
+    calendarMonth = addMonth(m, n);
+    drawCalendar();
+    const [back, forward] = box.querySelectorAll(".head button");   // o foco continua na seta usada
+    (n < 0 ? (back.disabled ? forward : back) : (forward.disabled ? back : forward)).focus();
+  };
   const cells = [];
   for (let d = m + "-01"; d.slice(0, 7) === m; d = addDays(d, 1)) cells.push(d);
-  box.replaceChildren(
+  box.replaceChildren(...[
     el("div", {class: "head"},
       el("button", {type: "button", "aria-label": "Mês anterior", disabled: m <= first, onclick: go(-1)}, "←"),
       el("a", {href: link("mes", m, "", route.g)}, monthName(m)),
@@ -175,7 +207,8 @@ function drawCalendar() {
     el("div", {class: "g month"},
       WEEK.map(w => el("em", {"aria-hidden": "true"}, w.slice(0, 3))),
       Array.from({length: weekday(m + "-01")}, () => el("span")),
-      cells.map(d => dayCell(d, route.view === "mes" ? null : anchor))));
+      cells.map(d => dayCell(d, route.view === "mes" ? null : anchor))),
+    anchor !== days.at(-1) && el("a", {class: "last", href: link("dia", days.at(-1), "", route.g)}, "Ir para a edição mais recente")].filter(Boolean));
 }
 
 // Matérias
@@ -244,10 +277,11 @@ function section(ed, items, single) {
   return el("section", {class: `s k${g}${single ? "" : " compact"}`},
     el("div", {class: "h"}, el("b", {"aria-hidden": "true"}, String(dayNum(d))),
       el("div", null, el("p", {class: "d"}, longDate(d)), heading)),
-    single && el("div", {class: "m"}, ed.items.length ? `${stories(ed.items.length)} · ${ed.reading_minutes} min de leitura` : "Sem matérias"),
+    single && el("div", {class: "m"}, ed.items.length ? [el("span", null, `${stories(ed.items.length)} · ${ed.reading_minutes} min de leitura`), openAll()] : "Sem matérias"),
     single && ed.note && el("p", {class: "a"}, ed.note),
     ed.items.length ? items.map(i => story(ed, i)) : el("p", {class: "a"}, "Nenhuma notícia nesta edição."),
-    single && el("p", {class: "e"}, `Apuração de ${clock(ed.window_start)} a ${clock(ed.window_end)}, horário de São Paulo.`));
+    single && el("p", {class: "e"}, `Apuração de ${clock(ed.window_start)} a ${clock(ed.window_end)}, horário de São Paulo.`),
+    single && nearby(d));
 }
 function openAll() {
   const cards = () => [...$("view").querySelectorAll("details.n")];
@@ -270,7 +304,29 @@ function summaryBlock(data) {
         byDay.has(d) ? el("a", {href: link("dia", d, "", -1)}, shortDate(d)) : el("span", null, shortDate(d)))) : null,
       h.sources.length ? el("p", {class: "f"}, el("b", null, "Fontes"), h.sources.map(sourceLink)) : null)));
 }
-const weekLabel = w => `${shortDate(w)} a ${shortDate(addDays(w, 6))}/${addDays(w, 6).slice(0, 4)}`;
+// "21 a 27 de dezembro" ou "28 de dez. a 3 de jan."; o ano só aparece quando não é o da última edição.
+function weekLabel(w) {
+  const end = addDays(w, 6), month = s => MONTHS[Number(s.slice(5, 7)) - 1];
+  const year = end.slice(0, 4) === (days.at(-1) || end).slice(0, 4) ? "" : ` de ${end.slice(0, 4)}`;
+  return w.slice(0, 7) === end.slice(0, 7) ? `${dayNum(w)} a ${dayNum(end)} de ${month(end)}${year}`
+    : `${dayNum(w)} de ${month(w).slice(0, 3)}. a ${dayNum(end)} de ${month(end).slice(0, 3)}.${year}`;
+}
+// Edição da semana no mesmo dia da semana ou, se não houver, no dia mais próximo.
+function sameWeekday(w, day) {
+  const far = d => Math.abs(weekday(d) - weekday(day));
+  return days.filter(d => monday(d) === w).reduce((a, b) => far(b) <= far(a) ? b : a);
+}
+// Setas de dia e semana: a semana anterior e a próxima que têm edições.
+function weekArrows(w, weeks, target) {
+  const before = weeks.filter(x => x < w).at(-1), after = weeks.find(x => x > w);
+  return [before && [`Semana anterior: ${weekLabel(before)}`, target(before)], after && [`Próxima semana: ${weekLabel(after)}`, target(after)]];
+}
+// No fim da leitura do dia, leva à edição vizinha.
+function nearby(day) {
+  const before = days.filter(d => d < day).at(-1), after = days.find(d => d > day);
+  const item = (d, label, name) => d && el("a", {href: link("dia", d, "", -1), class: name}, el("small", null, label), `${WEEK[weekday(d)]}, ${dayNum(d)} de ${MONTHS[Number(d.slice(5, 7)) - 1]}`);
+  return (before || after) && el("nav", {class: "near", "aria-label": "Outras edições"}, item(before, "← Edição anterior", "before"), item(after, "Próxima edição →", "after"));
+}
 
 async function render(focus) {
   const mine = ++token;
@@ -283,16 +339,16 @@ async function render(focus) {
   if ($("q").value.trim() !== route.q) $("q").value = route.q;
 
   // Período e datas
+  const weeksWithDays = [...new Set(days.map(monday))];
+  const inWeek = w => days.filter(d => monday(d) === w);
   let dates = [...days].reverse(), label = "", prev = null, next = null, wanted = null;
   if (name === "dia") {
     wanted = validDate(route.a) ? route.a : latest;
     if (wanted) {
       anchor = wanted;
       dates = byDay.has(wanted) ? [wanted] : [];
-      const before = days.filter(d => d < wanted).at(-1), after = days.find(d => d > wanted);
-      label = `${shortDate(wanted)}/${wanted.slice(0, 4)}`;
-      prev = before && link("dia", before, "", route.g);
-      next = after && link("dia", after, "", route.g);
+      label = weekLabel(monday(wanted));
+      [prev, next] = weekArrows(monday(wanted), weeksWithDays, w => link("dia", sameWeekday(w, wanted), "", route.g));
     }
   } else if (name === "semana" || name === "mes") {
     const month = name === "mes";
@@ -302,11 +358,16 @@ async function render(focus) {
       wanted = valid ? (month ? route.a : monday(route.a)) : bucket(anchor || latest);
       dates = dates.filter(d => bucket(d) === wanted);
       if (dates.length && (!anchor || bucket(anchor) !== wanted)) anchor = dates[0];
-      const all = [...new Set(days.map(bucket))];
-      const before = all.filter(x => x < wanted).at(-1), after = all.find(x => x > wanted);
-      label = month ? monthName(wanted) : weekLabel(wanted);
-      prev = before && link(name, before);
-      next = after && link(name, after);
+      if (month) {
+        const all = [...new Set(days.map(bucket))];
+        const before = all.filter(x => x < wanted).at(-1), after = all.find(x => x > wanted);
+        label = monthName(wanted);
+        prev = before && [`Mês anterior: ${monthName(before)}`, link(name, before)];
+        next = after && [`Próximo mês: ${monthName(after)}`, link(name, after)];
+      } else {
+        label = weekLabel(wanted);
+        [prev, next] = weekArrows(wanted, weeksWithDays, w => link(name, w));
+      }
     }
   }
   if (name === "tudo") label = "Todo o histórico";
@@ -326,8 +387,7 @@ async function render(focus) {
     view.replaceChildren();
     if (!w) return view.replaceChildren(empty("Ainda não há edições."));
     const all = [...new Set([...weeks, ...days.map(monday)])].sort();
-    const before = all.filter(x => x < w).at(-1), after = all.find(x => x > w);
-    periodBar(weekLabel(w), before && `#/resumo/${before}`, after && `#/resumo/${after}`);
+    periodBar(weekLabel(w), ...weekArrows(w, all, x => `#/resumo/${x}`), inWeek(w));
     $("period").querySelector(".cal").remove();
     D.title = "Resumo da semana · IA Destilada";
     let data = null;
@@ -345,13 +405,14 @@ async function render(focus) {
     dates = dates.filter(d => keys.some(k => k.startsWith(d + "/")));
     D.title = "Salvas · IA Destilada";
   } else {
-    periodBar(label, prev, next);
+    periodBar(label, prev, next, name === "dia" && wanted ? inWeek(monday(wanted)) : dates);
     if (name === "tudo") $("period").querySelectorAll(".arrow").forEach(a => a.remove());
     drawCalendar();
     if (name === "dia" && wanted) drawStrip(wanted);
     D.title = name === "dia" && wanted && route.a ? `${shortDate(wanted)} · IA Destilada` : "IA Destilada";
   }
   chips(dates);
+  if (name === "dia" && route.g < 0) $("groups").hidden = true;   // poucas matérias: o cartão já mostra o grupo
   if (!latest) return view.replaceChildren(empty("Aguardando a primeira edição."));
 
   const words = fold(route.q).split(/\s+/).filter(Boolean);
@@ -390,7 +451,7 @@ async function render(focus) {
   }
   const top = [];
   if (name === "semana" && index.weeks[wanted]) top.push(el("p", {class: "a"}, el("a", {href: `#/resumo/${wanted}`}, "Ler o resumo desta semana")));
-  if (nodes.some(n => n.querySelector("details.n"))) top.push(openAll());
+  if (!single && nodes.some(n => n.querySelector("details.n"))) top.push(openAll());
   const moreButton = more && el("button", {type: "button", class: "more", onclick: () => { limit += PAGE; render(); }}, "Mostrar mais");
   view.replaceChildren(...[...top, ...nodes, moreButton].filter(Boolean));
 
@@ -419,6 +480,7 @@ async function show(focus) {
 function navigate() {
   route = parse(location.hash);
   limit = PAGE;
+  calendarOpen = false;
   show(true);
 }
 
@@ -427,6 +489,10 @@ async function start() {
   $("view").replaceChildren(empty("Carregando as notícias…"));
   try { await loadIndex(); } catch (error) { return fail(error); }
   addEventListener("hashchange", navigate);
+  D.addEventListener("pointerdown", e => { if (!$("bar").contains(e.target)) toggleCalendar(false); });
+  D.addEventListener("keydown", e => { if (e.key === "Escape") toggleCalendar(false, true); });
+  $("bar").addEventListener("focusout", e => { if (e.relatedTarget && !$("bar").contains(e.relatedTarget)) toggleCalendar(false); });
+  $("calendar").addEventListener("click", e => { if (e.target.closest("a")) toggleCalendar(false); });   // também quando o dia já é o atual
   let timer;
   $("q").addEventListener("input", () => {
     clearTimeout(timer);

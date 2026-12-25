@@ -97,7 +97,17 @@ Sem arquivo para a semana, a página mostra que ainda não há resumo.
 - **Lidas e salvas:** ficam no `localStorage` do aparelho. Não há sincronização, e limpar os dados do navegador apaga as marcas.
 - **Sem conexão:** o service worker busca sempre na rede primeiro. Sem rede, mostra o que já foi visto; meses nunca abertos não ficam disponíveis.
 - **Conexão instável:** cada download tem prazo (8, 15 e 30 segundos) e três tentativas. Enquanto isso aparece “Carregando as notícias”; se nada der certo, aparece o botão para tentar de novo.
+- **Navegação:** as setas em Dia, Semana e Resumo vão para a semana anterior ou seguinte que tenha edições. Em Dia, o site mantém o mesmo dia da semana ou abre a edição mais próxima dele. O calendário abre sobre a página e fecha com Esc, com um clique fora ou ao escolher um dia.
+- **Laterais:** a partir de 1240 px de largura, os créditos da equipe ficam ao lado do conteúdo. Em telas menores, ficam no fim da página.
 - **Ícone:** desenhado por `tools/make_icons.py`.
+
+## Créditos e licenças
+
+- **Logo:** contornos da fonte [Newsreader](https://github.com/productiontype/Newsreader), licença SIL Open Font License 1.1, com o pingo do "i" trocado por uma gota.
+- **Mascotes** (`src/equipe/`): são do OpenBot, sob a licença [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Só podem ser usados sem fins comerciais. Se o site passar a ter anúncios, assinatura ou outro uso comercial, retire os mascotes ou obtenha uma licença.
+
+> Required Notice: Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością.
+> Required Notice: For a commercial license, contact licenses@openbot.run.
 
 ## Testes
 

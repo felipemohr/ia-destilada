@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111b1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171a" media="(prefers-color-scheme: dark)">
 <meta name="description" content="IA Destilada: notícias diárias de IA e tecnologia, com contexto, ressalvas e fontes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Notícias diárias de IA e tecnologia, com contexto, ressalvas e fontes.">
 <meta property="og:url" content="https://felipemohr.github.io/ia-destilada/">
 <meta property="og:image" content="https://felipemohr.github.io/ia-destilada/icons/icone-512.png">
-<meta property="og:image:alt" content="Gota com linhas de texto, símbolo da IA Destilada">
+<meta property="og:image:alt" content="Letra i com uma gota no lugar do pingo, símbolo da IA Destilada">
 <meta name="twitter:card" content="summary">
 <meta name="apple-mobile-web-app-title" content="IA Destilada">
 <title>IA Destilada</title>
@@ -27,9 +27,10 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<div class="page">
 <div class="wrap">
 <header class="t">
-  <h1><a href="#/"><svg class="drop" viewBox="24 10 52 78" aria-hidden="true" focusable="false"><path d="M50 12 71.9 45.9A26 26 0 1 1 28.1 45.9Z"/></svg>IA Destilada</a></h1>
+  <h1><a href="#/" aria-label="IA Destilada, página inicial"><svg class="logo" viewBox="0 -800 5310 830" aria-hidden="true" focusable="false"><path d="M334 -19V0H34V-19L112 -45V-644L34 -669V-688H334V-669L256 -644V-45ZM517 -241V-288H860V-241ZM1032 -46 1107 -19V0H792V-19L878 -45L651 -575L676 -579L467 -45L551 -19V0H337V-19L413 -46L675 -694H750ZM1857 -352Q1857 -499 1786 -569Q1715 -639 1584 -639H1451L1443 -688H1610Q1741 -688 1829 -652Q1918 -615 1963 -542Q2008 -470 2008 -363Q2008 -246 1956 -165Q1904 -84 1815 -42Q1726 0 1614 0H1443L1451 -49H1597Q1677 -49 1735 -80Q1794 -110 1826 -177Q1857 -244 1857 -352ZM1301 0V-19L1379 -45V-644L1301 -669V-688H1523V0ZM2291 -476Q2347 -476 2388 -452Q2428 -429 2451 -384Q2474 -340 2479 -276H2157L2158 -314L2416 -322L2357 -298Q2354 -345 2345 -376Q2336 -406 2319 -421Q2303 -436 2278 -436Q2249 -436 2228 -420Q2207 -403 2195 -366Q2183 -329 2183 -270Q2183 -205 2203 -163Q2223 -120 2259 -99Q2296 -78 2347 -78Q2370 -78 2391 -83Q2412 -88 2432 -100Q2452 -111 2471 -128L2485 -113Q2455 -70 2424 -42Q2394 -15 2359 -1Q2325 12 2285 12Q2218 12 2168 -17Q2117 -47 2089 -100Q2060 -153 2060 -224Q2060 -292 2087 -349Q2114 -407 2165 -441Q2217 -476 2291 -476ZM2709 -476Q2746 -476 2774 -469Q2802 -463 2833 -450L2844 -323H2821L2756 -450L2796 -407Q2774 -425 2754 -433Q2733 -441 2710 -441Q2670 -441 2649 -426Q2628 -410 2628 -381Q2628 -362 2637 -347Q2647 -333 2671 -320Q2695 -308 2737 -293Q2769 -282 2793 -268Q2816 -254 2832 -235Q2847 -217 2855 -194Q2863 -171 2863 -143Q2863 -94 2838 -59Q2812 -25 2769 -6Q2725 12 2670 12Q2632 12 2601 6Q2570 -0 2544 -12L2522 -151H2547L2626 -9L2575 -45Q2591 -36 2606 -31Q2621 -26 2635 -24Q2649 -22 2663 -22Q2707 -22 2736 -41Q2764 -60 2764 -99Q2764 -116 2757 -129Q2750 -142 2736 -153Q2721 -163 2700 -173Q2678 -183 2648 -193Q2609 -207 2583 -227Q2558 -246 2545 -272Q2533 -299 2533 -333Q2533 -378 2557 -410Q2581 -442 2621 -459Q2661 -476 2709 -476ZM3083 -136Q3083 -104 3104 -88Q3124 -72 3162 -72Q3182 -72 3205 -75Q3229 -79 3257 -88V-64Q3217 -35 3188 -19Q3158 -2 3134 5Q3110 12 3088 12Q3049 12 3019 -2Q2989 -17 2972 -46Q2955 -75 2955 -121V-380L2889 -429V-444Q2899 -450 2915 -460Q2930 -469 2948 -481Q2966 -492 2986 -504Q3006 -517 3026 -529Q3046 -542 3064 -553H3083V-450ZM3033 -401V-464H3241L3231 -401ZM3456 -477 3453 -378V-39L3516 -18V0H3261V-18L3325 -39V-363Q3319 -370 3309 -378Q3298 -386 3286 -395Q3273 -404 3258 -413V-428L3443 -477ZM3719 -39 3783 -18V0H3528V-18L3591 -39V-605Q3584 -613 3573 -621Q3563 -629 3548 -639Q3533 -648 3513 -659V-674L3713 -725H3724L3719 -628ZM4092 -294 4095 -260Q4045 -246 4014 -233Q3983 -219 3966 -205Q3950 -190 3943 -174Q3937 -157 3937 -137Q3937 -101 3954 -84Q3972 -67 3998 -67Q4018 -67 4033 -76Q4049 -85 4057 -102Q4066 -118 4066 -140V-346Q4066 -383 4047 -404Q4028 -425 3986 -425Q3968 -425 3950 -421Q3931 -418 3917 -412L3938 -441Q3935 -415 3932 -396Q3928 -378 3924 -365Q3920 -353 3914 -346Q3906 -337 3892 -331Q3878 -326 3862 -326Q3841 -326 3829 -334Q3818 -342 3818 -356Q3818 -376 3837 -397Q3857 -418 3889 -435Q3921 -453 3961 -463Q4001 -474 4041 -474Q4098 -474 4132 -457Q4165 -440 4180 -409Q4194 -378 4194 -336V-92Q4194 -79 4199 -70Q4203 -61 4210 -57Q4218 -52 4229 -52Q4241 -52 4254 -56Q4267 -60 4280 -68V-43Q4250 -13 4221 -1Q4191 12 4162 12Q4129 12 4109 -1Q4088 -14 4079 -39Q4069 -64 4068 -99L4073 -99Q4064 -64 4045 -39Q4026 -14 4000 -1Q3974 12 3943 12Q3884 12 3848 -19Q3812 -50 3812 -108Q3812 -138 3823 -161Q3834 -185 3864 -206Q3894 -227 3949 -249Q4004 -270 4092 -294ZM4630 -341Q4630 -383 4605 -409Q4581 -435 4537 -435Q4501 -435 4475 -415Q4449 -394 4435 -352Q4422 -310 4422 -244Q4422 -182 4436 -142Q4450 -102 4478 -83Q4505 -63 4543 -63Q4574 -63 4602 -73Q4630 -83 4655 -104L4657 -74Q4626 -48 4602 -31Q4579 -14 4559 -5Q4539 5 4522 8Q4504 12 4485 12Q4422 12 4378 -16Q4333 -44 4310 -93Q4286 -143 4286 -209Q4286 -273 4307 -323Q4328 -372 4364 -406Q4400 -440 4448 -458Q4495 -476 4549 -476Q4577 -476 4603 -472Q4630 -468 4657 -459Q4684 -451 4713 -437L4630 -424V-610Q4623 -617 4612 -626Q4600 -634 4586 -643Q4572 -652 4556 -660V-676L4753 -725H4763L4758 -630V-75Q4763 -70 4771 -65Q4779 -60 4788 -55Q4798 -50 4808 -45Q4818 -41 4826 -38V-22L4650 13H4639L4630 -67ZM5128 -294 5131 -260Q5081 -246 5050 -233Q5019 -219 5002 -205Q4986 -190 4979 -174Q4973 -157 4973 -137Q4973 -101 4990 -84Q5008 -67 5034 -67Q5054 -67 5069 -76Q5085 -85 5093 -102Q5102 -118 5102 -140V-346Q5102 -383 5083 -404Q5064 -425 5022 -425Q5004 -425 4986 -421Q4967 -418 4953 -412L4974 -441Q4971 -415 4968 -396Q4964 -378 4960 -365Q4956 -353 4950 -346Q4942 -337 4928 -331Q4914 -326 4898 -326Q4877 -326 4865 -334Q4854 -342 4854 -356Q4854 -376 4873 -397Q4893 -418 4925 -435Q4957 -453 4997 -463Q5037 -474 5077 -474Q5134 -474 5168 -457Q5201 -440 5216 -409Q5230 -378 5230 -336V-92Q5230 -79 5235 -70Q5239 -61 5246 -57Q5254 -52 5265 -52Q5277 -52 5290 -56Q5303 -60 5316 -68V-43Q5286 -13 5257 -1Q5227 12 5198 12Q5165 12 5145 -1Q5124 -14 5115 -39Q5105 -64 5104 -99L5109 -99Q5100 -64 5081 -39Q5062 -14 5036 -1Q5010 12 4979 12Q4920 12 4884 -19Q4848 -50 4848 -108Q4848 -138 4859 -161Q4870 -185 4900 -206Q4930 -227 4985 -249Q5040 -270 5128 -294Z"/><path class="drop" d="M3385 -795C3418 -721 3476 -677 3476 -639A91 91 0 1 1 3294 -639C3294 -677 3352 -721 3385 -795Z"/></svg></a></h1>
   <input type="search" id="q" aria-label="Buscar em todo o histórico" placeholder="Buscar no histórico" autocomplete="off">
 </header>
 <nav class="tabs" id="tabs" aria-label="Visão">
@@ -37,16 +38,38 @@
   <a data-tab="semana" href="#/semana">Semana</a>
   <a data-tab="mes" href="#/mes">Mês</a>
   <a data-tab="tudo" href="#/tudo">Tudo</a>
-  <a data-tab="resumo" href="#/resumo">Resumo da semana</a>
+  <a data-tab="resumo" href="#/resumo">Resumo<span class="wide"> da semana</span></a>
   <a data-tab="salvas" href="#/salvas">Salvas</a>
 </nav>
+<div class="bar" id="bar">
 <div id="period" class="period" hidden></div>
-<div id="calendar" class="calendar" hidden></div>
+<div id="calendar" class="calendar" role="dialog" aria-label="Calendário" hidden></div>
+</div>
 <div id="strip" class="g" hidden></div>
 <div id="groups" class="v" role="group" aria-label="Filtrar por grupo" hidden></div>
 <p id="status" class="e" role="status"></p>
 <main id="view"><noscript><p class="a">Ative o JavaScript para ler a newsletter.</p></noscript></main>
-<footer class="e">As marcas de lida e salva ficam só neste aparelho. Para abrir como aplicativo, use “Adicionar à tela inicial” no menu do navegador.</footer>
+</div>
+<aside class="team left" aria-labelledby="t1">
+<h2 id="t1">Quem coordena e desenvolve</h2>
+<ul>
+  <li><img src="equipe/nexus.webp" width="120" height="120" alt="" loading="lazy"><b>Nexus</b><span>Coordena a equipe</span></li>
+  <li><img src="equipe/tony.webp" width="120" height="120" alt="" loading="lazy"><b>Tony</b><span>Cria e mantém o site</span></li>
+</ul>
+</aside>
+<aside class="team right" aria-labelledby="t2">
+<h2 id="t2">Quem faz cada edição</h2>
+<ul>
+  <li><img src="equipe/sofia.webp" width="120" height="120" alt="" loading="lazy"><b>Sofia</b><span>Pesquisa notícias e fontes</span></li>
+  <li><img src="equipe/clark.webp" width="120" height="120" alt="" loading="lazy"><b>Clark</b><span>Escolhe as pautas e escreve</span></li>
+  <li><img src="equipe/lois.webp" width="120" height="120" alt="" loading="lazy"><b>Lois</b><span>Confere fontes e revisa</span></li>
+</ul>
+</aside>
+<footer class="e">
+<p>Nexus, Tony, Sofia, Clark e Lois são agentes de inteligência artificial do OpenBot.</p>
+<p>As marcas de lida e salva ficam só neste aparelho. Para abrir como aplicativo, use “Adicionar à tela inicial” no menu do navegador.</p>
+<p class="legal">Mascotes do OpenBot. Required Notice: Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością. Uso não comercial, <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener noreferrer">licença PolyForm Noncommercial 1.0.0</a>.</p>
+</footer>
 </div>
 </body>
 </html>

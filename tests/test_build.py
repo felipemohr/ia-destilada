@@ -144,8 +144,14 @@ class Build(unittest.TestCase):
         self.day("2026-01-05")
         self.run_build()
         html = (self.out / "index.html").read_text(encoding="utf-8")
-        for url in re.findall(r'(?:href|src)="([^"]*)"', html):
+        external = re.findall(r'<a href="(https://[^"]+)" target="_blank" rel="noopener noreferrer">', html)
+        local = set(re.findall(r'(?:href|src)="([^"]*)"', html)) - set(external)
+        css = (self.out / "app.css").read_text(encoding="utf-8")
+        for url in local | set(re.findall(r"url\(([^)]*)\)", css)):
             self.assertFalse(url.startswith(("/", "http")), url)
+            if not url.startswith("#"):
+                self.assertTrue((self.out / url).is_file(), url)
+                self.assertIn(f'"{url}"', (self.out / "sw.js").read_text(encoding="utf-8"))  # também sem conexão
         manifest = json.loads((self.out / "manifest.webmanifest").read_text(encoding="utf-8"))
         self.assertEqual((manifest["start_url"], manifest["scope"]), ("./", "./"))
         for icon in manifest["icons"]:
@@ -157,7 +163,7 @@ class Build(unittest.TestCase):
     def test_public_project_has_no_private_traces(self):
         for path in ROOT.rglob("*"):
             parts = path.relative_to(ROOT).parts
-            if path.is_file() and not {"dist", "__pycache__", ".git"} & set(parts) and path.suffix != ".png":
+            if path.is_file() and not {"dist", "__pycache__", ".git"} & set(parts) and path.suffix not in (".png", ".webp"):
                 body = path.read_text(encoding="utf-8")
                 self.assertIsNone(re.search(r"/(?:var/lib|home|Users)/\w|[\w.]+@(?:gmail|outlook|hotmail)\.", body), path)
 

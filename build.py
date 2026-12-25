@@ -17,7 +17,8 @@ GROUPS = ("Modelos", "Agentes e ferramentas", "Pesquisa e ciência", "Infraestru
           "Segurança e alinhamento", "Mercado e governança")
 SHELL = ("index.html", "app.css", "app.js", "manifest.webmanifest",
          "icons/icone.svg", "icons/icone-180.png", "icons/icone-192.png",
-         "icons/icone-512.png", "icons/icone-mascara-512.png")
+         "icons/icone-512.png", "icons/icone-mascara-512.png", "icons/gotas.svg",
+         *(f"equipe/{name}.webp" for name in ("nexus", "tony", "sofia", "clark", "lois")))
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
@@ -230,8 +231,8 @@ def build(content, out):
     try:
         tmp.chmod(0o755)
         (tmp / "data").mkdir()
-        (tmp / "icons").mkdir()
         for name in SHELL:
+            (tmp / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / "src" / name, tmp / name)
         months, days = {}, []
         for key in sorted(editions):
