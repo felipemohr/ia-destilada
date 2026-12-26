@@ -58,6 +58,21 @@ class Build(unittest.TestCase):
         self.assertEqual(item["sources"][1], {"label": "Fonte ruim", "url": ""})
         self.assertNotIn("alert(1)", (self.out / "index.html").read_text(encoding="utf-8"))
 
+    def test_internal_note_stays_in_archive_only(self):
+        self.day("2026-01-05", note="Nota interna de teste")
+        self.day("2026-01-06", note="Nota interna de teste", items=[], reading_minutes=0)
+        self.run_build()
+        for date in ("2026-01-05", "2026-01-06"):
+            saved = json.loads((self.content / f"editions/{date}.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["note"], "Nota interna de teste")
+        self.assertTrue(all("note" not in ed for ed in self.month("2026-01")))
+        for path in self.out.rglob("*"):
+            if path.is_file():
+                self.assertNotIn(b"Nota interna de teste", path.read_bytes(), path)
+        app = (self.out / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("ed.note", app)
+        self.assertIn("Nenhuma notícia nesta edição.", app)  # aviso simples da edição vazia
+
     def test_unsafe_urls(self):
         sys.path.insert(0, str(ROOT))
         from build import safe_url

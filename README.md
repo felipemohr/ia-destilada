@@ -54,7 +54,7 @@ Se não houver nada novo, o `git commit` termina sem criar registro.
 
 ## Formato da edição diária
 
-Um arquivo por dia, `AAAA-MM-DD.json`, com `id` igual à data, `title`, `window_start` e `window_end` (ISO com fuso), `reading_minutes` (0 a 10), `note` opcional e `items`. Cada item tem `title`, `category`, `event_date`, `summary`, `significance`, `sources` (`label` e `url`), e opcionalmente `caveat` e `group`.
+Um arquivo por dia, `AAAA-MM-DD.json`, com `id` igual à data, `title`, `window_start` e `window_end` (ISO com fuso), `reading_minutes` (0 a 10), `note` opcional (nota interna: fica no acervo e não aparece no site) e `items`. Cada item tem `title`, `category`, `event_date`, `summary`, `significance`, `sources` (`label` e `url`), e opcionalmente `caveat` e `group`.
 
 `group` aceita: `Modelos`, `Agentes e ferramentas`, `Pesquisa e ciência`, `Infraestrutura`, `Segurança e alinhamento`, `Mercado e governança`.
 

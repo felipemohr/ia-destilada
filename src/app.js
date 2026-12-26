@@ -278,7 +278,6 @@ function section(ed, items, single) {
     el("div", {class: "h"}, el("b", {"aria-hidden": "true"}, String(dayNum(d))),
       el("div", null, el("p", {class: "d"}, longDate(d)), heading)),
     single && el("div", {class: "m"}, ed.items.length ? [el("span", null, `${stories(ed.items.length)} · ${ed.reading_minutes} min de leitura`), openAll()] : "Sem matérias"),
-    single && ed.note && el("p", {class: "a"}, ed.note),
     ed.items.length ? items.map(i => story(ed, i)) : el("p", {class: "a"}, "Nenhuma notícia nesta edição."),
     single && el("p", {class: "e"}, `Apuração de ${clock(ed.window_start)} a ${clock(ed.window_end)}, horário de São Paulo.`),
     single && nearby(d));

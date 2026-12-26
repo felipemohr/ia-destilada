@@ -83,7 +83,7 @@ def sources(obj, where, optional=False):
 
 
 def edition(raw):
-    """Valida e devolve somente os campos públicos conhecidos, com o texto intacto."""
+    """Valida e devolve somente os campos conhecidos, com o texto intacto."""
     slug = text(raw, "id")
     day_of(slug, "id")
     start, a = instant(raw, "window_start")
@@ -237,7 +237,8 @@ def build(content, out):
             shutil.copyfile(ROOT / "src" / name, tmp / name)
         months, days = {}, []
         for key in sorted(editions):
-            data = dict(editions[key])
+            # note é apuração interna: fica no acervo (content/), nunca nos dados do site.
+            data = {k: v for k, v in editions[key].items() if k != "note"}
             data["items"] = [{"k": k, **item} for k, item in zip(slugs(data["items"]), data["items"])]
             months.setdefault(key[:7], []).append(data)
             days.append({"d": key, "n": len(data["items"]),
