@@ -1,9 +1,9 @@
 {
   "id": "2026-12-24",
-  "title": "IA e tecnologia | Hy4.1 Flash, DeepRSI, robótica, SenseNova e Hermes",
+  "title": "IA e tecnologia | Hy4.1 Flash, DeepRSI e geração de áudio no ChatGPT e no Codex",
   "window_start": "2026-12-23T18:00:00-03:00",
   "window_end": "2026-12-24T18:00:00-03:00",
-  "reading_minutes": 4,
+  "reading_minutes": 5,
   "items": [
     {
       "title": "Tencent libera os pesos BF16 e INT4 do Hy4.1 Flash",
@@ -89,6 +89,21 @@
         {
           "label": "Nous Research | Hermes Agent 1.1.1",
           "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+        }
+      ]
+    },
+    {
+      "title": "ChatGPT e Codex ganham geração de áudio para projetos",
+      "category": "Criação de áudio",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-23",
+      "summary": "A OpenAI anunciou em 23 de dezembro que o Codex e o modo Work do ChatGPT passaram a gerar e combinar efeitos sonoros, sons ambientes, música instrumental e fala a partir de instruções em texto.",
+      "significance": "É possível acrescentar áudio a um projeto existente. Em uma cena, por exemplo, o usuário pode pedir um som de fundo contínuo e um efeito sincronizado com uma ação.",
+      "caveat": "A liberação é gradual para planos pagos na web e no aplicativo para computador. No ChatGPT, o recurso exige um nível mais alto de raciocínio. No anúncio, a OpenAI informou que a função ainda não estava disponível pela API.",
+      "sources": [
+        {
+          "label": "OpenAI | Novidades de 23 de dezembro",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
         }
       ]
     }

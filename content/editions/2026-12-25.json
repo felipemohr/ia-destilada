@@ -1,9 +1,28 @@
 {
   "id": "2026-12-25",
-  "title": "IA e tecnologia | Sem novidades técnicas confirmadas na janela",
+  "title": "IA e tecnologia | Como executar o Ling-3.3-flash com SGLang",
   "window_start": "2026-12-24T18:00:00-03:00",
   "window_end": "2026-12-25T18:00:00-03:00",
-  "reading_minutes": 0,
-  "note": "Nas fontes consultadas, não confirmamos nenhuma notícia ou atualização técnica relevante entre as 18h de 24/12 e o fechamento às 18h de 25/12, no horário de Brasília. Em alguns casos, a data divulgada sem o horário não permitiu confirmar se a novidade saiu nesse período.",
-  "items": []
+  "reading_minutes": 1,
+  "items": [
+    {
+      "title": "inclusionAI atualiza o guia do Ling-3.3-flash para SGLang",
+      "category": "Implantação de modelos multimodais",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-25",
+      "summary": "Em 25 de dezembro, a inclusionAI atualizou as instruções para executar o Ling-3.3-flash com o SGLang. O modelo aceita texto, imagens e vídeos em uma janela de um milhão de tokens. Dos 560 bilhões de parâmetros, 25 bilhões são ativados por token.",
+      "significance": "O guia mostra como servir o modelo no modo padrão e com DSpark. Nesse segundo modo, um modelo auxiliar propõe sequências de tokens para o modelo principal verificar em conjunto.",
+      "caveat": "O exemplo padrão distribui o processamento por oito GPUs da classe de 141 GB, como a H200. A equipe também descreve uma configuração com quatro GB300. São exemplos de implantação, não requisitos mínimos.",
+      "sources": [
+        {
+          "label": "inclusionAI | Atualização do guia de execução",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commit/9511d331b622ba5d4bf9c36beb1655ec007496d5"
+        },
+        {
+          "label": "inclusionAI | Modelo e configurações de hardware",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        }
+      ]
+    }
+  ]
 }
