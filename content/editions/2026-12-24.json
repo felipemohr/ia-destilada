@@ -1,10 +1,9 @@
 {
   "id": "2026-12-24",
-  "title": "IA e tecnologia | Pesos do Hy4.1 Flash, contexto para robôs e versões compactas do SenseNova",
+  "title": "IA e tecnologia | Hy4.1 Flash, DeepRSI, robótica, SenseNova e Hermes",
   "window_start": "2026-12-23T18:00:00-03:00",
   "window_end": "2026-12-24T18:00:00-03:00",
-  "reading_minutes": 3,
-  "note": "Três publicações tiveram data e horário confirmados na janela de 24 horas.",
+  "reading_minutes": 4,
   "items": [
     {
       "title": "Tencent libera os pesos BF16 e INT4 do Hy4.1 Flash",
@@ -56,6 +55,40 @@
         {
           "label": "SenseNova | Anúncio, arquivos e instruções de execução",
           "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+        }
+      ]
+    },
+    {
+      "title": "DeepRSI v1.1 testa agentes de pesquisa por até 48 horas",
+      "category": "Benchmark de agentes autônomos",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-24",
+      "summary": "A Artificial Analysis publicou os resultados do DeepRSI v1.1, da Hillclimb. Em 13 tarefas de aprendizado de máquina, agentes recebem código funcional e uma meta, como acelerar a inferência. Cada execução termina ao atingir 48 horas ou 3.500 interações, o que ocorrer primeiro.",
+      "significance": "O agente pode testar mudanças durante a tarefa. A nota final depende de testes privados, que medem se a melhoria sobre o código inicial se mantém em exemplos que o agente não viu.",
+      "caveat": "A equipe executou cada tarefa uma única vez por modelo. Com isso, não dá para estimar quanto o desempenho do mesmo agente varia entre tentativas.",
+      "sources": [
+        {
+          "label": "Artificial Analysis | Anúncio",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+        },
+        {
+          "label": "Artificial Analysis | Método e resultados",
+          "url": "https://artificialanalysis.ai/evaluations/deeprsi"
+        }
+      ]
+    },
+    {
+      "title": "Hermes Agent 1.1.1 corrige o acesso pelo celular",
+      "category": "Atualização de agente",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-24",
+      "summary": "A Nous Research corrigiu uma incompatibilidade entre o servidor de acesso do Hermes Agent 1.1.0 e os aplicativos Hermes Mobile. No Android, o login falhava. No iOS, a sessão travava quando o primeiro token de acesso expirava.",
+      "significance": "Segundo a equipe, basta atualizar o servidor para a versão 1.1.1. Os aplicativos já instalados voltam a funcionar sem atualização no celular.",
+      "caveat": "A falha afetava quem usava o servidor na versão 1.1.0. O aplicativo para computador nessa versão mantém a sessão durante a atualização do servidor.",
+      "sources": [
+        {
+          "label": "Nous Research | Hermes Agent 1.1.1",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
         }
       ]
     }

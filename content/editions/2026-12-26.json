@@ -1,10 +1,9 @@
 {
   "id": "2026-12-26",
-  "title": "IA e tecnologia | Servidores MCP corrigem vazamento de credenciais em erros do Git",
+  "title": "IA e tecnologia | Correções no MCP, Celebrains AI Suite e Penny Royal 3.5",
   "window_start": "2026-12-25T18:00:00-03:00",
   "window_end": "2026-12-26T18:00:00-03:00",
-  "reading_minutes": 2,
-  "note": "Edição diária com uma atualização material e prova temporal suficiente na janela. Duas publicações técnicas de desenvolvedores datadas de 26/12 foram excluídas porque as páginas não informam fuso, o que impede confirmar sua posição antes do fechamento às 18h em Brasília.",
+  "reading_minutes": 3,
   "items": [
     {
       "title": "Servidores MCP corrigem exposição de credenciais por mensagens de erro do Git",
@@ -22,6 +21,36 @@
         {
           "label": "Model Context Protocol | aviso de segurança GHSA-wmqp-mjqx-wrvr",
           "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr"
+        }
+      ]
+    },
+    {
+      "title": "Celebrains apresenta quatro aplicativos para rodar IA localmente",
+      "category": "Ferramentas para modelos locais",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-26",
+      "summary": "A Celebrains apresentou quatro aplicativos com versões para Linux Arm64. O Hardware AI Studio estima a memória necessária para cada modelo. O Data AI Studio procura duplicatas e respostas conflitantes nos dados de treino. O Train AI Studio orienta o ajuste fino e o Local AI Studio distribui solicitações entre servidores da rede.",
+      "significance": "Segundo a empresa, é possível controlar os aplicativos de outro computador, pela linha de comando ou por uma API. Isso permite usar uma máquina sem monitor, como o DGX Spark.",
+      "caveat": "Os aplicativos são pagos, com teste de 14 dias. No anúncio, a empresa informou que os instaladores ainda não tinham assinatura digital.",
+      "sources": [
+        {
+          "label": "Celebrains | Anúncio no fórum da NVIDIA",
+          "url": "https://forums.developer.nvidia.com/t/celebrains-ai-suite-four-desktop-apps-to-size-prepare-data-for-fine-tune-and-serve-models-on-your-spark/393734"
+        }
+      ]
+    },
+    {
+      "title": "Penny Royal 3.5 adiciona suporte ao Mistral 5 Nano",
+      "category": "Inferência em GPU",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-26",
+      "summary": "O desenvolvedor do Penny Royal testou o Mistral 5 Nano em uma única RTX PRO 6000 Blackwell de 96 GB. Em tarefas de programação, o motor gerou em média 227,69 tokens por segundo com uma solicitação e 891,32 no total com oito simultâneas.",
+      "significance": "O resultado indica quanto trabalho a placa conseguiu atender em paralelo. Os oito pedidos dividiram a capacidade de geração, portanto a taxa total não representa a velocidade percebida por cada usuário.",
+      "caveat": "O próprio desenvolvedor mediu a geração com a fila em plena ocupação. Os testes reutilizaram cerca de 98 mil tokens de código já em memória e limitaram a saída a 8.192 tokens no pedido único e 2.048 por pedido simultâneo.",
+      "sources": [
+        {
+          "label": "Penny Royal | Testes do desenvolvedor no fórum da NVIDIA",
+          "url": "https://forums.developer.nvidia.com/t/penny-royal-3-5-mistral-5-nano-on-a-single-rtx-pro-6000-4-45m-gpu-kv-tokens-891-tok-s-aggregate-decode-and-1m-context/393746"
         }
       ]
     }
