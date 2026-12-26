@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-26",
+  "title": "IA e tecnologia | Servidores MCP corrigem vazamento de credenciais em erros do Git",
+  "window_start": "2026-12-25T18:00:00-03:00",
+  "window_end": "2026-12-26T18:00:00-03:00",
+  "reading_minutes": 2,
+  "note": "Edição diária com uma atualização material e prova temporal suficiente na janela. Duas publicações técnicas de desenvolvedores datadas de 26/12 foram excluídas porque as páginas não informam fuso, o que impede confirmar sua posição antes do fechamento às 18h em Brasília.",
+  "items": [
+    {
+      "title": "Servidores MCP corrigem exposição de credenciais por mensagens de erro do Git",
+      "category": "Segurança de ferramentas e infraestrutura MCP",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-25",
+      "summary": "Na versão v2.10.0 dos servidores de referência MCP, o projeto corrigiu uma falha no mcp-server-git que podia expor credenciais em mensagens de erro do Git. A versão 2026.12.25 do pacote remove endereços dessas mensagens para evitar que dados de autenticação cheguem ao cliente.",
+      "significance": "A falha mostra que, em servidores de ferramentas para agentes, não basta filtrar a saída normal: exceções e stderr também podem transportar segredos para modelos, logs ou clientes. O servidor de arquivos 2.6.0 limita a 4 MiB a leitura integral de arquivos de texto, recusa mover links simbólicos como origem e corrige edições que misturam tabulações e espaços.",
+      "caveat": "Versões do mcp-server-git até 2026.12.18 são afetadas; a correção está em 2026.12.25, que requer Python 3.11 ou posterior. No Python 3.10, o pip continua instalando a versão anterior, sem a correção. Confira a versão instalada após a atualização.",
+      "sources": [
+        {
+          "label": "Model Context Protocol | servidores de referência v2.10.0",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+        },
+        {
+          "label": "Model Context Protocol | aviso de segurança GHSA-wmqp-mjqx-wrvr",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr"
+        }
+      ]
+    }
+  ]
+}
