@@ -95,8 +95,6 @@ def edition(raw):
         raise ValueError("reading_minutes deve ser inteiro de 0 a 10")
     out = {"id": slug, "title": text(raw, "title"), "window_start": start,
            "window_end": end, "reading_minutes": minutes}
-    if note := text(raw, "note", True):
-        out["note"] = note
     out["items"] = []
     for number, item in enumerate(objects(raw, "items"), 1):
         try:
@@ -237,8 +235,7 @@ def build(content, out):
             shutil.copyfile(ROOT / "src" / name, tmp / name)
         months, days = {}, []
         for key in sorted(editions):
-            # note é apuração interna: fica no acervo (content/), nunca nos dados do site.
-            data = {k: v for k, v in editions[key].items() if k != "note"}
+            data = dict(editions[key])
             data["items"] = [{"k": k, **item} for k, item in zip(slugs(data["items"]), data["items"])]
             months.setdefault(key[:7], []).append(data)
             days.append({"d": key, "n": len(data["items"]),
