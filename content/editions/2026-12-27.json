@@ -1,0 +1,96 @@
+{
+  "id": "2026-12-27",
+  "title": "IA e tecnologia | Gemini começa a bloquear pedidos para quebrar criptografia",
+  "window_start": "2026-12-26T18:00:00-03:00",
+  "window_end": "2026-12-27T18:00:00-03:00",
+  "reading_minutes": 3,
+  "items": [
+    {
+      "title": "Gemini começa a bloquear pedidos para quebrar criptografia",
+      "category": "Segurança de modelos e criptoanálise",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-27",
+      "summary": "A Google DeepMind começou a ativar proteções nos modelos Gemini Carbon e Neon para bloquear pedidos que visem quebrar sistemas de criptografia de uso amplo ou enfraquecer suas bases matemáticas.",
+      "significance": "Segundo a empresa, o Gemini continuará a apoiar o ensino de criptografia, revisões de segurança e a migração para criptografia pós-quântica.",
+      "caveat": "A DeepMind reconhece que o filtro pode recusar pedidos legítimos.",
+      "sources": [
+        {
+          "label": "Google DeepMind | Proteções para o Gemini",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        }
+      ]
+    },
+    {
+      "title": "SK hynix inicia produção em massa da memória HBM4E de 32 GB",
+      "category": "Memória para aceleradores de IA",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-27",
+      "summary": "A SK hynix começou a produzir em escala a memória HBM4E de 32 GB para aceleradores de IA. O módulo empilha oito chips de memória DRAM de 32 gigabits sobre um chip de base de 12 nanômetros.",
+      "significance": "A fabricante informa velocidade superior a 16 gigabits por segundo por pino e ganho de eficiência energética de mais de 20% em relação à HBM4.",
+      "caveat": "Os números se referem à memória. O ganho de eficiência de um sistema completo pode variar.",
+      "sources": [
+        {
+          "label": "SK hynix | Produção da HBM4E",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+        }
+      ]
+    },
+    {
+      "title": "FastAPI 0.169.0 permite oferecer funções Python a agentes de IA",
+      "category": "APIs e Model Context Protocol",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-27",
+      "summary": "A nova versão do FastAPI permite criar um servidor FastMCP em /mcp com a chamada app.mcp(). O decorador @mcp.tool disponibiliza funções Python para agentes pelo protocolo MCP.",
+      "significance": "A mesma função pode atender uma rota HTTP e servir como ferramenta para agentes, sem duplicar a lógica.",
+      "caveat": "A instalação requer o pacote adicional mcp. A autenticação global do FastAPI não se aplica às ferramentas. Para restringir o acesso, configure a autenticação no FastMCP.",
+      "sources": [
+        {
+          "label": "FastAPI | Versão 0.169.0",
+          "url": "https://github.com/fastapi/fastapi/releases/tag/0.169.0"
+        },
+        {
+          "label": "FastAPI | Guia de MCP",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+        }
+      ]
+    },
+    {
+      "title": "Hermes Agent testa mudanças na compactação e na recuperação de conversas",
+      "category": "Agentes persistentes e contexto",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-27",
+      "summary": "Duas versões de teste do Hermes Agent 1.1.1 reorganizam a compactação do histórico. O sistema separa a classificação das mensagens, o planejamento dos cortes e a decisão de quando compactar.",
+      "significance": "O agente mantém a capacidade de recuperar sessões gravadas por versões anteriores e prioriza a conversa aberta ao reconectar o aplicativo.",
+      "caveat": "As notas de lançamento não medem quanto da informação original os resumos preservam.",
+      "sources": [
+        {
+          "label": "Nous Research | Versão de teste de 26/12",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T205946Z-v1.1.1"
+        },
+        {
+          "label": "Nous Research | Versão de teste de 27/12",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1"
+        }
+      ]
+    },
+    {
+      "title": "Feryde apresenta o Holo4Vision para inspeção industrial por imagem",
+      "category": "Visão computacional industrial",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-27",
+      "summary": "A Feryde apresentou o Holo4Vision, software gratuito de visão industrial baseado no NVIDIA Holoscan. Arquivos JSON definem como combinar etapas de processamento implementadas em C++ e CUDA.",
+      "significance": "O kit para Linux x86_64 inclui um ambiente Docker, 19 exemplos e um modelo para criar etapas próprias.",
+      "caveat": "A versão para placas Jetson ainda está em desenvolvimento. A apresentação não inclui testes de desempenho nessas placas.",
+      "sources": [
+        {
+          "label": "Fórum da NVIDIA | Apresentação do Holo4Vision",
+          "url": "https://forums.developer.nvidia.com/t/holo4vision-holoscan-industrial-vision-pipelines-and-jetson-deployment/393878"
+        },
+        {
+          "label": "Feryde | Repositório do Holo4Vision",
+          "url": "https://github.com/ferydeltdsti/holo4vision/"
+        }
+      ]
+    }
+  ]
+}
