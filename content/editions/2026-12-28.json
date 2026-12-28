@@ -1,0 +1,127 @@
+{
+  "id": "2026-12-28",
+  "title": "IA e tecnologia | Trump diz que deixará passar sem assinatura projeto sobre exportação de chips de IA",
+  "window_start": "2026-12-27T18:00:00-03:00",
+  "window_end": "2026-12-28T18:00:00-03:00",
+  "reading_minutes": 4,
+  "items": [
+    {
+      "title": "Trump diz que deixará passar sem assinatura projeto sobre exportação de chips de IA",
+      "category": "Controles de exportação de semicondutores",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-27",
+      "summary": "Donald Trump disse que não assinará nem vetará o projeto que endurece os controles dos EUA sobre chips avançados. O texto aprovado pelo Congresso exige licença para exportar, reexportar ou transferir determinados chips a entidades ligadas a países como a China. Entre os critérios técnicos estão a capacidade de processamento e a largura de banda da memória e das conexões entre chips.",
+      "significance": "O projeto também prevê licenças para acesso remoto, inclusive pela nuvem. Mesmo quando os chips estão fora dos países abrangidos, a localização ou a sede do cliente e a sede de sua controladora final podem determinar se o acesso exige licença.",
+      "caveat": "A Associated Press prevê que o projeto vire lei em 1º de janeiro. O Departamento de Comércio ainda terá de definir a partir de qual capacidade de processamento somada a exigência valerá para acesso remoto.",
+      "sources": [
+        {
+          "label": "Donald Trump | Declaração no Truth Social",
+          "url": "https://truthsocial.com/@realDonaldTrump/posts/117860386332225859"
+        },
+        {
+          "label": "Congresso dos EUA | Texto final do S. 6088",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/xhtml/BILLS-119s6088enr.html"
+        },
+        {
+          "label": "Associated Press via Netscape | Declaração e calendário",
+          "url": "https://isp.netscape.com/pf/story/0001/20261227/c71d4ef00d5decd2a4ab04734edd265d"
+        }
+      ]
+    },
+    {
+      "title": "China inicia análise de projeto de lei abrangente sobre IA",
+      "category": "Regulação de IA",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-28",
+      "summary": "O Comitê Permanente da Assembleia Popular Nacional da China iniciou a primeira análise de um projeto de lei sobre IA. Segundo a Xinhua, a proposta tem 81 artigos em seis capítulos e prevê um mecanismo nacional de coordenação.",
+      "significance": "O projeto propõe organizar a supervisão por categorias e níveis, com regras especiais para sistemas de IA considerados críticos. Também prevê medidas para prevenir riscos ao longo de todo o ciclo de vida dos sistemas, cooperação internacional e responsabilização por descumprimento de obrigações de segurança.",
+      "caveat": "A proposta ainda está em discussão. O resumo divulgado pela Xinhua não detalha os critérios para classificar cada sistema.",
+      "sources": [
+        {
+          "label": "Xinhua | Apresentação do projeto e seus capítulos",
+          "url": "https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html"
+        }
+      ]
+    },
+    {
+      "title": "Mistral confirma acesso indevido a ambientes do Vibe",
+      "category": "Segurança de agentes em nuvem",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-27",
+      "summary": "A Mistral AI confirmou à Reuters que terceiros acessaram ambientes de execução do Vibe Code e do Vibe Work sem autorização. A empresa diz que conteve o incidente em horas, revogou as credenciais roubadas e desativou os ambientes afetados. Segundo o aviso aos clientes, a intrusão atingiu apenas ambientes criados em 3 e 4 de novembro que ainda estavam ativos durante o ataque.",
+      "significance": "Esses ambientes podiam conter código de repositórios conectados, arquivos enviados e históricos de conversas. A Mistral orientou os clientes afetados a revogar ou substituir as credenciais que possam ter ficado nesses ambientes e a verificar se houve atividade incomum nas contas.",
+      "caveat": "A empresa não confirmou quais dados foram copiados nem quantos clientes foram atingidos.",
+      "sources": [
+        {
+          "label": "Reuters via Boursorama | Declaração da Mistral",
+          "url": "https://www.boursorama.com/bourse/actualites/mistral-signale-un-incident-de-securite-ayant-affecte-certaines-sandboxes-664ef51f5da3fa69ba2d8a1aac42a5dc"
+        },
+        {
+          "label": "BleepingComputer | Notificação aos clientes",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ]
+    },
+    {
+      "title": "Sand AI libera os pesos do MAGI-2 para uso não comercial",
+      "category": "Geração multimodal de áudio e vídeo",
+      "group": "Modelos",
+      "event_date": "2026-12-28",
+      "summary": "A Sand AI publicou os pesos e o código para executar o MAGI-2, que gera vídeo e áudio em conjunto. Além do texto, o modelo aceita uma imagem inicial ou referências em imagem, vídeo e áudio. Dos 482 bilhões de parâmetros, cerca de 27 bilhões ficam ativos por token, segundo a empresa.",
+      "significance": "O modelo gera clipes em 540p ou 720p com áudio estéreo. Só os pesos do transformador ocupam cerca de 965 GB no formato BF16. A configuração de referência usa oito GPUs com cerca de 240 GB de memória cada e exige componentes distribuídos separadamente, como o codificador de texto.",
+      "caveat": "O uso comercial exige licença escrita, inclusive para testes internos em empresas com fins lucrativos. Treinar outros modelos com o MAGI-2 ou com seus resultados também exige autorização escrita.",
+      "sources": [
+        {
+          "label": "Sand AI | Ficha técnica e pesos",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        },
+        {
+          "label": "Sand AI | Código e requisitos",
+          "url": "https://github.com/SandAI-org/MAGI-2"
+        },
+        {
+          "label": "Sand AI | Licença dos pesos",
+          "url": "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "title": "Dexmal libera o DM1-Flash para controle de robôs",
+      "category": "Modelos de visão, linguagem e ação",
+      "group": "Pesquisa e ciência",
+      "event_date": "2026-12-28",
+      "summary": "A Dexmal publicou os pesos e o código de execução do DM1-Flash, modelo de 5 bilhões de parâmetros para manipulação robótica. Ele combina imagens de câmeras, o estado do robô e instruções em texto. Pode produzir ações diretamente ou explicitar o raciocínio antes de agir.",
+      "significance": "Nos testes da Dexmal, o modo com raciocínio teve sucesso em 336 de 534 tentativas. Foram 178 tarefas físicas, cada uma com três arranjos iniciais. Em outro teste, a equipe avaliou 78 tarefas em oito configurações de robôs sem ajuste adicional. Na combinação SO-101 e NexArm, inédita no treino, a taxa de sucesso foi de 23,08%.",
+      "caveat": "Os pesos usam a licença Apache 2.0. A integração experimental com vLLM-Omni para o PiperX de dois braços fornece comandos de movimento sem verificar colisões.",
+      "sources": [
+        {
+          "label": "Dexmal | Ficha técnica e avaliações",
+          "url": "https://huggingface.co/Dexmal/DM1-Flash"
+        },
+        {
+          "label": "Dexmal | Anúncio e código do OpenDM",
+          "url": "https://github.com/dexmal/opendm"
+        }
+      ]
+    },
+    {
+      "title": "Codex Cloud ganha prévia interativa para apps de iPhone e iPad",
+      "category": "Desenvolvimento de aplicativos",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-28",
+      "summary": "A OpenAI passou a oferecer prévias interativas de aplicativos de iPhone e iPad no Codex Cloud. Quem tem acesso ao serviço nos planos ChatGPT Plus, Pro ou Business pode descrever um aplicativo, testar os controles no navegador e pedir mudanças na mesma conversa.",
+      "significance": "É possível experimentar a interface no próprio iPhone antes de configurar o Xcode. Para abrir a prévia no celular, o usuário precisa entrar na conta proprietária do ambiente na nuvem e acessar o link privado da conversa.",
+      "caveat": "Abrir a prévia não instala o aplicativo. Para compilar, assinar e instalar a versão nativa, ainda é preciso usar um Mac com Xcode.",
+      "sources": [
+        {
+          "label": "OpenAI | Anúncio da prévia",
+          "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446"
+        },
+        {
+          "label": "OpenAI | Documentação do Codex Cloud",
+          "url": "https://help.openai.com/en/articles/20001545-using-codex-cloud"
+        }
+      ]
+    }
+  ]
+}
