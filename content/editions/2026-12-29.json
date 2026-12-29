@@ -1,0 +1,90 @@
+{
+  "id": "2026-12-29",
+  "title": "IA e tecnologia | OpenBMB libera os pesos do MiniCPM-o 5.5",
+  "window_start": "2026-12-28T18:00:00-03:00",
+  "window_end": "2026-12-29T18:00:00-03:00",
+  "reading_minutes": 3,
+  "items": [
+    {
+      "title": "OpenBMB libera os pesos do MiniCPM-o 5.5, que usa ferramentas durante conversas ao vivo",
+      "category": "Modelos multimodais em tempo real",
+      "group": "Modelos",
+      "event_date": "2026-12-29",
+      "summary": "A OpenBMB publicou os pesos e o código do MiniCPM-o 5.5 sob a licença Apache 2.0, seis dias após lançar a API. O modelo recebe áudio e vídeo continuamente e pode falar ou acionar ferramentas enquanto acompanha a conversa. A arquitetura de mistura de especialistas ativa cerca de 3 bilhões dos 35 bilhões de parâmetros por token.",
+      "significance": "Com os pesos disponíveis, equipes podem testar em infraestrutura própria como o agente lida com novas instruções enquanto executa uma tarefa. O projeto oferece pesos em BF16 e guias de execução para diferentes plataformas, incluindo llama.cpp-omni.",
+      "caveat": "A demonstração em um iPad com chip M4 usa otimizações específicas para reduzir o consumo de memória e o tempo de resposta.",
+      "sources": [
+        {
+          "label": "OpenBMB | Anúncio e guias de implantação",
+          "url": "https://github.com/OpenBMB/MiniCPM-o#news"
+        },
+        {
+          "label": "OpenBMB | Pesos e ficha técnica",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ]
+    },
+    {
+      "title": "Moore Threads apresenta a S6000 e um projeto para conectar 100 mil GPUs",
+      "category": "Aceleradores e redes para treinamento",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-29",
+      "summary": "Na conferência MUSA, a Moore Threads apresentou a GPU MTT S6000 e o projeto KUAE para treinar modelos de IA com até 100 mil GPUs. A fabricante também anunciou a MTT T1000, voltada à execução de modelos em centros de dados.",
+      "significance": "O projeto organiza as S6000 em blocos chamados C256. Cada bloco interliga 256 GPUs e usa refrigeração líquida. A proposta é ampliar a capacidade de treinamento acrescentando blocos ao conjunto.",
+      "caveat": "A capacidade anunciada é uma meta do projeto.",
+      "sources": [
+        {
+          "label": "The Paper | Cobertura da conferência MUSA",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34806615"
+        }
+      ]
+    },
+    {
+      "title": "OpenCode 2.7.0 permite que scripts acessem a API do próprio agente",
+      "category": "Agentes de programação",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-29",
+      "summary": "Scripts do Code Mode agora podem chamar rotas autorizadas da API do OpenCode. A versão 2.7.0 também substituiu a ferramenta avulsa de consulta à web pela função fetch() do Code Mode. Os subagentes passaram a esperar a conclusão de suas tarefas em segundo plano antes de responder.",
+      "significance": "A mudança permite combinar consultas à web e operações do OpenCode no mesmo script. Por exemplo, um script pode solicitar a criação de uma sessão pela API.",
+      "caveat": "A permissão opencode_api controla as chamadas à API. Para consultar URLs diretamente, agentes personalizados precisam das permissões execute e webfetch.",
+      "sources": [
+        {
+          "label": "OpenCode | Notas da versão 2.7.0",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        }
+      ]
+    },
+    {
+      "title": "Comitê da Câmara dos EUA marca audiência sobre IA com cinco executivos",
+      "category": "Fiscalização e regulação de IA",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-29",
+      "summary": "Frank Pallone, futuro presidente do Comitê de Energia e Comércio da Câmara dos EUA, anunciou uma audiência para 9 de fevereiro de 2027. A lista de convidados inclui Dario Amodei, da Anthropic, Sundar Pichai, do Google e da Alphabet, Mark Zuckerberg, da Meta, Sam Altman, da OpenAI, e Elon Musk, da SpaceX.",
+      "significance": "Pallone quer ouvir as empresas sobre regras para a IA que o poder público possa fazer cumprir.",
+      "sources": [
+        {
+          "label": "Comitê de Energia e Comércio | Anúncio e lista de testemunhas",
+          "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+        }
+      ]
+    },
+    {
+      "title": "Coreia do Sul publica guia de dados para treinamento, busca e agentes de IA",
+      "category": "Qualidade e governança de dados",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-29",
+      "summary": "O Ministério da Ciência e TIC da Coreia do Sul e a agência NIA publicaram um guia para empresas e órgãos públicos coletarem, tratarem e validarem dados de IA. O documento distingue dados de treinamento, materiais de consulta e registros usados por agentes.",
+      "significance": "Para a geração aumentada por recuperação (RAG), o guia aborda as fontes externas que o sistema consulta ao responder. Para agentes, inclui procedimentos de trabalho e históricos de ações. Exemplos e listas de verificação ajudam a avaliar a qualidade dos dados e a identificar riscos ligados à privacidade, aos direitos autorais e a vieses.",
+      "sources": [
+        {
+          "label": "Ministério da Ciência e TIC da Coreia do Sul | Comunicado e anexos",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795748&pWiseMinistry=ministryNews&repCode=A00033&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98"
+        },
+        {
+          "label": "Yonhap | Conteúdo e aplicação do guia",
+          "url": "https://www.yna.co.kr/view/AKR20261229051300017"
+        }
+      ]
+    }
+  ]
+}
