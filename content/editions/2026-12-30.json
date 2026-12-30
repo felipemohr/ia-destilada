@@ -1,0 +1,70 @@
+{
+  "id": "2026-12-30",
+  "title": "IA e tecnologia | Alibaba lança o Qwen-Image-3.5 com edição em várias etapas",
+  "window_start": "2026-12-29T18:00:00-03:00",
+  "window_end": "2026-12-30T18:00:00-03:00",
+  "reading_minutes": 3,
+  "items": [
+    {
+      "title": "Alibaba lança Qwen-Image-3.5 com até dez imagens de referência por edição",
+      "category": "Geração e edição de imagens",
+      "group": "Modelos",
+      "event_date": "2026-12-30",
+      "summary": "A Alibaba lançou o Qwen-Image-3.5, que gera imagens a partir de texto e aceita até dez imagens de referência em um só pedido de edição. É possível combinar fotos de pessoas, produtos e cenários e indicar onde aplicar uma mudança com máscaras ou pincel.",
+      "significance": "Em um catálogo, por exemplo, o designer pode trocar o cenário de um produto e depois adaptar o texto da peça para outros idiomas. O modelo também gera imagens com transparência, o que permite aplicar ícones e logotipos sobre fundos diferentes sem recortá-los à mão.",
+      "caveat": "A Alibaba oferece o modelo por API. A afirmação de que ele mantém a consistência visual por mais de cem rodadas de edição é da própria empresa.",
+      "sources": [
+        {
+          "label": "Equipe Qwen | Anúncio e exemplos de edição",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+        },
+        {
+          "label": "Alibaba Cloud | Recursos e limites do modelo",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5"
+        }
+      ]
+    },
+    {
+      "title": "Coreia do Sul aprova plano para distribuir acesso a 33 mil GPUs em 2027",
+      "category": "Política de computação para IA",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-30",
+      "summary": "O governo sul-coreano aprovou a distribuição de capacidade de computação equivalente a 33 mil GPUs B200 em 2027. O plano reserva 10 mil para projetos públicos de IA, 10 mil para empresas, universidades e institutos de pesquisa, 8 mil para modelos de fronteira e 5 mil para o desenvolvimento de modelos nacionais.",
+      "significance": "Para pequenas e médias empresas e startups, a contribuição mensal por B200 cairá de 800 mil para 500 mil won. O governo verificará se os dados e o ambiente de desenvolvimento estão prontos antes de selecionar os projetos. Se o uso médio mensal ficar abaixo de 20%, o governo poderá redistribuir os recursos após ouvir os responsáveis e consultar especialistas.",
+      "caveat": "O governo ainda vai definir quais projetos dos ministérios receberão acesso e quanto caberá a cada um.",
+      "sources": [
+        {
+          "label": "Ministério da Ciência e TIC da Coreia do Sul | Plano de distribuição e uso",
+          "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979053"
+        }
+      ]
+    },
+    {
+      "title": "Oracle teria até US$ 15,7 bilhões em crédito para comprar chips da OpenAI",
+      "category": "Financiamento de aceleradores",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-29",
+      "summary": "A Broadcom teria acertado uma linha de crédito de até US$ 15,7 bilhões para a Oracle comprar chips Jalapeño, segundo fontes ouvidas pelo The Information. A OpenAI e a Broadcom desenvolveram o acelerador para executar modelos de linguagem. Pelo acordo descrito na reportagem, a Oracle poderia manter a propriedade dos chips e alugá-los à OpenAI.",
+      "significance": "A Oracle informou que contratou crédito de um fornecedor para comprar equipamentos de data center, com juros fixos de 5,5% ao ano. A Broadcom declarou que financiará a compra de racks de IA por um cliente, com os equipamentos em garantia. Os dois documentos indicam o mesmo teto de US$ 15,7 bilhões e permitem saques em parcelas até março de 2029.",
+      "caveat": "Os documentos não identificam a outra parte de cada contrato. A Reuters informou que não conseguiu confirmar de imediato o relato do The Information.",
+      "sources": [
+        {
+          "label": "Reuters via The Edge | Relato sobre o financiamento",
+          "url": "https://theedgemalaysia.com/node/831413"
+        },
+        {
+          "label": "Oracle | Condições da linha de crédito",
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/R13.htm"
+        },
+        {
+          "label": "Broadcom | Financiamento de equipamentos de IA",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+        },
+        {
+          "label": "OpenAI | Apresentação do Jalapeño",
+          "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/"
+        }
+      ]
+    }
+  ]
+}
