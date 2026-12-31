@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-31",
+  "title": "IA e tecnologia | AMD testa cache de 3 bits para contextos longos",
+  "window_start": "2026-12-30T18:00:00-03:00",
+  "window_end": "2026-12-31T18:00:00-03:00",
+  "reading_minutes": 4,
+  "items": [
+    {
+      "title": "AMD testa cache de 3 bits para atender mais usuários com contextos longos",
+      "category": "Inferência de modelos",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-30",
+      "summary": "A AMD testou o Octave KV, um formato de 3 bits que reduz a memória usada para guardar os cálculos de atenção de um modelo. Nos testes com vLLM, um servidor processava a entrada e enviava o cache compactado a outro, que gerava a resposta. Cada servidor usou oito GPUs MI355X.",
+      "significance": "Com o GLM-5.3, a capacidade do cache no servidor de geração passou de 21,5 milhões para 47,7 milhões de tokens. A AMD reproduziu sessões de agentes de programação no AgentX. No conjunto de 256 mil tokens, com 64 usuários simultâneos, a taxa total por GPU subiu de 971 para 1.714 tokens por segundo, ganho de 76%. A mediana da espera pelo primeiro token caiu de 292 para 128 segundos.",
+      "caveat": "O ganho apareceu quando o cache convencional ficou cheio. Com 32 usuários, o MiniMax-M3 processou cerca de 10% menos tokens por segundo com o Octave KV. A AMD só avaliou a qualidade em problemas de matemática do GSM8K e na recuperação de um número inserido no contexto.",
+      "sources": [
+        {
+          "label": "AMD ROCm | Método e resultados dos testes",
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html"
+        }
+      ]
+    },
+    {
+      "title": "llama.cpp 1.3.0 permite guardar o cache de prompts em disco",
+      "category": "Execução local de modelos",
+      "group": "Infraestrutura",
+      "event_date": "2026-12-31",
+      "summary": "O servidor do llama.cpp agora pode gravar em disco o estado de prompts removidos do cache em RAM. Quando chega uma solicitação com um início compatível, o servidor pode reaproveitar os cálculos desse trecho, inclusive depois de uma reinicialização.",
+      "significance": "A versão também permite reservar parte da RAM para os pesos de modelos de mistura de especialistas. Quando a GPU precisa de um especialista que saiu de seu cache, pode buscar os pesos nessa camada intermediária e evitar uma nova leitura do disco. O llama.cpp também ganhou suporte a texto e imagem no MiniCPM-o 5.5 e a imagem e vídeo no Muse Glimmer 1.5.",
+      "caveat": "A gravação do cache de prompts é síncrona. Para entradas curtas, recalcular o contexto pode ser mais rápido do que ler o arquivo. É possível definir um tamanho mínimo de prompt para a gravação.",
+      "sources": [
+        {
+          "label": "llama.cpp | Versão 1.3.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+        },
+        {
+          "label": "llama.cpp | Cache de prompts em disco",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32303"
+        },
+        {
+          "label": "llama.cpp | Cache de especialistas na RAM",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33248"
+        }
+      ]
+    },
+    {
+      "title": "Qwen Code muda as permissões padrão para Python e TypeScript",
+      "category": "Agentes de programação",
+      "group": "Agentes e ferramentas",
+      "event_date": "2026-12-30",
+      "summary": "Na versão 0.35.1, os kits de desenvolvimento de Python e TypeScript do Qwen Code passaram a solicitar por padrão o modo Ask Permissions ao abrir sessões com fluxo de dados em JSON. Nesse modo, o aplicativo recebe os pedidos de autorização para usar ferramentas.",
+      "significance": "Se o aplicativo não tiver uma função para responder a esses pedidos, o kit recusa as chamadas que exigem aprovação. Isso afeta integrações que antes dependiam do modo automático. No Web Shell, o usuário também pode revisar as entradas e as etapas de um fluxo salvo antes de iniciá-lo e conferir falhas individuais de agentes mesmo quando o fluxo termina.",
+      "caveat": "O novo padrão depende de uma versão compatível da interface de linha de comando. As configurações explícitas de autorização continuam a ter prioridade.",
+      "sources": [
+        {
+          "label": "Qwen Code | Versão 0.35.1",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1"
+        },
+        {
+          "label": "Qwen Code | Permissões dos kits de desenvolvimento",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23178"
+        },
+        {
+          "label": "Qwen Code | Prévia e histórico de fluxos",
+          "url": "https://github.com/QwenLM/qwen-code/pull/23172"
+        }
+      ]
+    },
+    {
+      "title": "EUA sancionam lei que inclui IA embarcada nas restrições a veículos conectados",
+      "category": "Regulação automotiva",
+      "group": "Mercado e governança",
+      "event_date": "2026-12-30",
+      "summary": "A Casa Branca anunciou em 31 de dezembro que o presidente sancionou na véspera a lei de segurança de veículos conectados. Ela restringe a venda e a importação de veículos e componentes com vínculos específicos com China, Rússia, Irã ou Coreia do Norte.",
+      "significance": "A lei abrange modelos de aprendizado de máquina e outros componentes de IA executados nas unidades principais de processamento de equipamentos que permitem diretamente a conectividade ou a condução automatizada. Isso inclui decisões e controle da direção. O Departamento de Comércio deverá estabelecer um processo de declaração de conformidade.",
+      "caveat": "As restrições sobre veículos começam em 1º de janeiro de 2027, com exceções e regras de transição. Software e hardware têm prazos próprios. A definição de software exclui o código aberto, salvo quando modificado para fins proprietários sem redistribuição ou compartilhamento.",
+      "sources": [
+        {
+          "label": "Casa Branca | Anúncio da sanção",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/"
+        },
+        {
+          "label": "GovInfo | Texto do H.R. 8730 aprovado pelo Congresso",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr8730enr/html/BILLS-119hr8730enr.htm"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic diz que evitou invasões e vai reforçar a segurança em janeiro",
+      "category": "Segurança de laboratórios de IA",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-30",
+      "summary": "Dario Amodei, presidente da Anthropic, afirmou que a empresa impediu tentativas de invasão de seus sistemas. Segundo ele, a companhia já vinha transferindo profissionais da equipe técnica para funções de segurança e vai intensificar esse trabalho em janeiro.",
+      "significance": "Amodei defendeu que o setor invista mais em proteção, mesmo que isso atrase o desenvolvimento de modelos. Também manifestou apoio, em linhas gerais, a leis que condicionem o acesso a recursos de computação para pesquisa e desenvolvimento ao cumprimento de requisitos de segurança.",
+      "caveat": "Segundo uma fonte ouvida pela Reuters, a empresa não identificou impacto no código-fonte, nos pesos dos modelos ou nos dados de clientes e funcionários. A reportagem não apresenta uma auditoria independente desses sistemas.",
+      "sources": [
+        {
+          "label": "Reuters via Investing.com | Tentativas de invasão e resposta da Anthropic",
+          "url": "https://www.investing.com/news/stock-market-news/exclusiveanthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says-5107714"
+        }
+      ]
+    }
+  ]
+}
