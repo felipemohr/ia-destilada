@@ -1,0 +1,121 @@
+{
+  "id": "2027-01-01",
+  "title": "IA e tecnologia | Anthropic confirma envio de títulos do Claude a fornecedor antifraude",
+  "window_start": "2026-12-31T18:00:00-03:00",
+  "window_end": "2027-01-01T18:00:00-03:00",
+  "reading_minutes": 5,
+  "items": [
+    {
+      "title": "Anthropic enviou por engano títulos de conversas do Claude à Sift",
+      "category": "Privacidade e telemetria",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-31",
+      "summary": "A Anthropic confirmou que enviou títulos de conversas, projetos e artefatos à Sift, empresa que detecta fraudes. O envio atingiu todos os planos do Claude na web e no aplicativo para computador entre junho de 2024 e dezembro de 2026. A empresa exclui o modo de terceiros do Claude Desktop. Algumas interfaces do Claude Code e do Duet foram afetadas por períodos menores.",
+      "significance": "Os títulos podem reproduzir trechos de pedidos dos usuários. Em alguns casos, a Sift também pode ter coletado a localização de quem concedeu essa permissão no celular. A Anthropic recomenda usar a versão 1.260709 ou posterior no iOS e no Android, recarregar as abas abertas e reiniciar o Claude Desktop.",
+      "caveat": "Segundo a Anthropic, o envio não incluiu conversas completas nem requisições ou respostas da API. A Sift trabalha para excluir os dados.",
+      "sources": [
+        {
+          "label": "Anthropic | Dados compartilhados e orientações",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        }
+      ]
+    },
+    {
+      "title": "Agentes usam vídeos de robôs para aperfeiçoar um simulador de física",
+      "category": "Simulação e robótica",
+      "group": "Pesquisa e ciência",
+      "event_date": "2027-01-01",
+      "summary": "Lunjun Zhang e Jimmy Ba usaram agentes de IA para reescrever o código de um simulador a partir de vídeos de robôs. Os agentes reconstruíram cenas em 3D, simularam os movimentos registrados e compararam as imagens geradas com os quadros seguintes. Os erros orientaram ajustes na reconstrução das cenas e nos cálculos físicos.",
+      "significance": "Para avaliar se o simulador também reproduzia a física dos movimentos, os autores compararam suas previsões com medições de laboratório já publicadas. O sistema teve erro menor que o MuJoCo 3.14 e o Newton 1.7 em 16 de 20 experimentos. A validação visual usou 35 episódios separados do treino.",
+      "caveat": "O trabalho consumiu 9.482 horas de pesquisa somadas entre os agentes. Os testes de controle ocorreram em simulação.",
+      "sources": [
+        {
+          "label": "arXiv | Método e testes de fidelidade física",
+          "url": "https://arxiv.org/html/2612.51061v1"
+        }
+      ]
+    },
+    {
+      "title": "Auditoria de 15 testes de agentes encontra falhas na correção automática",
+      "category": "Avaliação de agentes",
+      "group": "Pesquisa e ciência",
+      "event_date": "2027-01-01",
+      "summary": "Pesquisadores da Gradient Network e da Universidade Lehigh auditaram a correção automática de 1.417 tarefas em 15 avaliações de agentes. Um modelo confrontou enunciados, testes, soluções de referência e registros de execução disponíveis. Outro julgou as evidências de erro. Em um teste com falhas já documentadas, o auditor reencontrou 70% delas.",
+      "significance": "Em três rankings, os autores alteraram os verificadores e corrigiram novamente as mesmas respostas. Entre 0,7% e 4,4% dos resultados individuais mudaram. As mudanças nas notas médias previstas pelo auditor não se confirmaram nessa reavaliação.",
+      "caveat": "A equipe reproduziu quatro falhas com os corretores oficiais. Os demais apontamentos dependem do julgamento de um modelo.",
+      "sources": [
+        {
+          "label": "arXiv | Auditoria e reavaliação das respostas",
+          "url": "https://arxiv.org/html/2612.50941v1"
+        }
+      ]
+    },
+    {
+      "title": "Nova York fixa prazos para comunicar incidentes críticos de IA",
+      "category": "Regulação de modelos de fronteira",
+      "group": "Mercado e governança",
+      "event_date": "2027-01-01",
+      "summary": "O RAISE Act entrou em vigor em Nova York em 1º de janeiro. Desenvolvedores de modelos de fronteira devem publicar um relatório de transparência até o lançamento de cada modelo novo ou versão substancialmente modificada. A lei abrange modelos de base cujo treinamento ultrapasse 10²⁶ operações inteiras ou de ponto flutuante, incluindo ajustes posteriores relevantes.",
+      "significance": "O prazo para comunicar um incidente crítico ao órgão estadual é de 72 horas após a confirmação ou o conhecimento de fatos suficientes para acreditar que ele ocorreu. Se houver risco iminente de morte ou lesão física grave, o desenvolvedor deve avisar uma autoridade competente em até 24 horas. Desenvolvedores cuja receita bruta anual somada à das afiliadas superou US$ 500 milhões no ano anterior também devem publicar um protocolo de segurança e revisá-lo ao menos uma vez por ano.",
+      "sources": [
+        {
+          "label": "Senado de Nova York | Emenda sancionada S8828",
+          "url": "https://www.nysenate.gov/legislation/bills/2025/S8828"
+        }
+      ]
+    },
+    {
+      "title": "RepairBench testa como refazer planos de produção após imprevistos",
+      "category": "Otimização industrial",
+      "group": "Agentes e ferramentas",
+      "event_date": "2027-01-01",
+      "summary": "Pesquisadores da Oplit apresentaram 145 tarefas de replanejamento após quebras de máquinas, pedidos urgentes ou quedas de velocidade. Antes dos testes, um modelo de linguagem traduziu regras industriais para o otimizador CP-SAT e escreveu um programa que seleciona quais operações podem trocar de máquina ou mudar de ordem. As demais ainda podem mudar de horário.",
+      "significance": "Nas 236 execuções em que os dois métodos encontraram um plano válido, o tempo mediano caiu de 27,9 segundos com o CP-SAT sem essas restrições para 3,8 segundos com o seletor. Cada execução combina uma tarefa e uma semente aleatória. Um verificador separado confere se o plano respeita as regras.",
+      "caveat": "As regras simulam exigências de clientes industriais e usam parâmetros sintéticos.",
+      "sources": [
+        {
+          "label": "arXiv | Método e resultados",
+          "url": "https://arxiv.org/html/2612.50905v1"
+        },
+        {
+          "label": "Oplit | Código e dados do RepairBench",
+          "url": "https://github.com/Oplit-Official/RepairBench"
+        }
+      ]
+    },
+    {
+      "title": "Plaud confirma acesso indevido a gravações, transcrições e resumos por IA",
+      "category": "Segurança de dados na nuvem",
+      "group": "Segurança e alinhamento",
+      "event_date": "2026-12-31",
+      "summary": "A Plaud confirmou em 31 de dezembro que uma pessoa não autorizada acessou arquivos de parte dos clientes. A empresa detectou atividade suspeita em 15 de dezembro em uma área de armazenamento na nuvem da AWS. Segundo a Plaud, especialistas externos confirmaram que o acesso indevido foi interrompido.",
+      "significance": "Os arquivos acessados variam por cliente e incluem gravações, transcrições e resumos gerados por IA. A Plaud orienta os clientes a conferir o aviso enviado por e-mail e prevê mostrar no aplicativo quais arquivos foram afetados em cada conta.",
+      "caveat": "A empresa diz que ainda não encontrou evidências de uso indevido dos dados.",
+      "sources": [
+        {
+          "label": "Plaud | Aviso de segurança aos clientes",
+          "url": "https://security.plaud.ai/notice"
+        }
+      ]
+    },
+    {
+      "title": "SuperMem reúne texto, áudio e vídeo na memória de agentes",
+      "category": "Memória multimodal",
+      "group": "Agentes e ferramentas",
+      "event_date": "2027-01-01",
+      "summary": "O SuperMem permite que um agente recupere arquivos de mídia junto com as notas que os descrevem. O sistema associa texto a imagens, áudio ou vídeo e agrupa essas unidades por episódio. Uma consulta em texto pode devolver a unidade completa para que o modelo examine o material original.",
+      "significance": "Os autores compararam o SuperMem com 13 sistemas de memória em nove avaliações. O método teve a maior pontuação média no conjunto das avaliações para cada um dos três modelos testados. Os pesquisadores informam que o trabalho foi aceito na ICLR 2027.",
+      "caveat": "O sistema consolida repetições e registra revisões sem apagar as unidades anteriores. Aplicações com conteúdo pessoal precisam levar essa retenção em conta.",
+      "sources": [
+        {
+          "label": "arXiv | Arquitetura e experimentos",
+          "url": "https://arxiv.org/html/2612.51000v1"
+        },
+        {
+          "label": "arXiv | Registro do trabalho e aceite informado pelos autores",
+          "url": "https://arxiv.org/abs/2612.51000"
+        }
+      ]
+    }
+  ]
+}
